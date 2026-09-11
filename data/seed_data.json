@@ -1,0 +1,1057 @@
+{
+  "states": [
+    { "id": "TS", "name": "Telangana" },
+    { "id": "AP", "name": "Andhra Pradesh" },
+    { "id": "KA", "name": "Karnataka" },
+    { "id": "MH", "name": "Maharashtra" },
+    { "id": "TN", "name": "Tamil Nadu" },
+    { "id": "UP", "name": "Uttar Pradesh" }
+  ],
+  "villages": [
+    {
+      "id": "VIL-001",
+      "name": "Geesugonda",
+      "district": "Warangal Rural",
+      "state": "Telangana",
+      "lat": 17.9689,
+      "lng": 79.6738,
+      "rainfall_zone": "Medium (850-1000 mm)",
+      "groundwater_status": "Moderate (12m depth)",
+      "predominant_soil": "Red Sandy Loam",
+      "farmers_count": 284,
+      "total_area_acres": 1240,
+      "major_crops": ["Cotton", "Paddy (Rice)", "Red Gram", "Chilli"],
+      "soil_distribution": {
+        "Red Sandy Loam": 55,
+        "Black Cotton": 30,
+        "Clayey Loam": 15
+      },
+      "aeo_id": "AEO-001"
+    },
+    {
+      "id": "VIL-002",
+      "name": "Duggondi",
+      "district": "Warangal Rural",
+      "state": "Telangana",
+      "lat": 17.9234,
+      "lng": 79.7421,
+      "rainfall_zone": "Medium (820-950 mm)",
+      "groundwater_status": "Critical (18m depth)",
+      "predominant_soil": "Black Cotton",
+      "farmers_count": 312,
+      "total_area_acres": 1420,
+      "major_crops": ["Cotton", "Maize", "Paddy (Rice)", "Turmeric"],
+      "soil_distribution": {
+        "Black Cotton": 60,
+        "Red Sandy Loam": 25,
+        "Alluvial": 15
+      },
+      "aeo_id": "AEO-001"
+    },
+    {
+      "id": "VIL-003",
+      "name": "Parvathagiri",
+      "district": "Warangal Rural",
+      "state": "Telangana",
+      "lat": 17.8421,
+      "lng": 79.6231,
+      "rainfall_zone": "Low-Medium (780-900 mm)",
+      "groundwater_status": "Safe (9m depth)",
+      "predominant_soil": "Red Sandy Loam",
+      "farmers_count": 218,
+      "total_area_acres": 960,
+      "major_crops": ["Groundnut", "Red Gram", "Maize", "Cotton"],
+      "soil_distribution": {
+        "Red Sandy Loam": 65,
+        "Black Cotton": 20,
+        "Laterite": 15
+      },
+      "aeo_id": "AEO-001"
+    },
+    {
+      "id": "VIL-004",
+      "name": "Tenali Rural",
+      "district": "Guntur",
+      "state": "Andhra Pradesh",
+      "lat": 16.2431,
+      "lng": 80.6402,
+      "rainfall_zone": "High (1050-1200 mm)",
+      "groundwater_status": "Abundant (Canal irrigated, 6m depth)",
+      "predominant_soil": "Alluvial / Black Clay",
+      "farmers_count": 395,
+      "total_area_acres": 1820,
+      "major_crops": ["Paddy (Rice)", "Chilli", "Black Gram", "Turmeric"],
+      "soil_distribution": {
+        "Alluvial": 50,
+        "Black Clay": 35,
+        "Sandy Loam": 15
+      },
+      "aeo_id": "AEO-002"
+    },
+    {
+      "id": "VIL-005",
+      "name": "Barshi Rural",
+      "district": "Solapur",
+      "state": "Maharashtra",
+      "lat": 18.2333,
+      "lng": 75.6967,
+      "rainfall_zone": "Low (600-750 mm)",
+      "groundwater_status": "Stressed (22m depth)",
+      "predominant_soil": "Medium Black Soil",
+      "farmers_count": 270,
+      "total_area_acres": 1150,
+      "major_crops": ["Soybean", "Bengal Gram", "Pomegranate", "Jowar"],
+      "soil_distribution": {
+        "Medium Black": 60,
+        "Laterite": 20,
+        "Sandy Clay": 20
+      },
+      "aeo_id": "AEO-003"
+    },
+    {
+      "id": "VIL-006",
+      "name": "Mohanlalganj",
+      "district": "Lucknow",
+      "state": "Uttar Pradesh",
+      "lat": 26.6718,
+      "lng": 80.9856,
+      "rainfall_zone": "Medium-High (950-1100 mm)",
+      "groundwater_status": "Good (8m depth)",
+      "predominant_soil": "Alluvial Loam",
+      "farmers_count": 340,
+      "total_area_acres": 1390,
+      "major_crops": ["Wheat", "Paddy (Rice)", "Mustard", "Sugarcane"],
+      "soil_distribution": {
+        "Alluvial Loam": 70,
+        "Clayey Loam": 20,
+        "Sandy Loam": 10
+      },
+      "aeo_id": "AEO-004"
+    }
+  ],
+  "crops": [
+    {
+      "id": "CROP-001",
+      "name": "Paddy (Rice)",
+      "category": "Cereals",
+      "seasons": ["Kharif", "Rabi"],
+      "water_requirement_mm": 1200,
+      "water_category": "High",
+      "ideal_soil_types": ["Clayey Loam", "Alluvial", "Black Cotton", "Black Clay"],
+      "ideal_ph_min": 5.5,
+      "ideal_ph_max": 7.5,
+      "investment_per_acre": 24000,
+      "expected_yield_quintals": 26.5,
+      "msp_per_quintal": 2300,
+      "market_price_per_quintal": 2450,
+      "sowing_window": "June 15 - July 20 (Kharif) / Dec 1 - Dec 31 (Rabi)",
+      "selling_window": "November - January (Kharif) / April - May (Rabi)",
+      "risk_level": "Medium",
+      "pest_risk": "Medium (Stem Borer, Blast)",
+      "market_demand": "High",
+      "suitability_reasons": [
+        "Well-adapted to moisture-retentive clay and alluvial soils",
+        "Guaranteed government MSP procurement support",
+        "Consistent staple food demand across all mandis",
+        "High processing mill infrastructure available locally"
+      ],
+      "risk_caveats": [
+        "Requires consistent standing water or assured irrigation (1200mm)",
+        "Susceptible to Blast fungus in humid cloudy spells",
+        "High fertilizer and electricity pumping expenditure"
+      ]
+    },
+    {
+      "id": "CROP-002",
+      "name": "Cotton",
+      "category": "Commercial / Fiber",
+      "seasons": ["Kharif"],
+      "water_requirement_mm": 650,
+      "water_category": "Medium",
+      "ideal_soil_types": ["Black Cotton", "Red Sandy Loam", "Clayey Loam"],
+      "ideal_ph_min": 6.0,
+      "ideal_ph_max": 8.0,
+      "investment_per_acre": 28500,
+      "expected_yield_quintals": 9.5,
+      "msp_per_quintal": 7521,
+      "market_price_per_quintal": 7850,
+      "sowing_window": "June 1 - July 15",
+      "selling_window": "October - January",
+      "risk_level": "Medium-High",
+      "pest_risk": "High (Pink Bollworm, Whitefly)",
+      "market_demand": "High",
+      "suitability_reasons": [
+        "Excellent profit margin per acre under favorable weather",
+        "Thrives in deep black cotton and well-drained red loam soils",
+        "Strong global and domestic textile mill demand",
+        "High cash realization during peak procurement months"
+      ],
+      "risk_caveats": [
+        "Vulnerable to Pink Bollworm infestation during flowering stage",
+        "Cannot tolerate prolonged waterlogging or soil compaction",
+        "Requires timely pest scouting and certified refuge seeds"
+      ]
+    },
+    {
+      "id": "CROP-003",
+      "name": "Red Gram (Tur / Arhar)",
+      "category": "Pulses",
+      "seasons": ["Kharif"],
+      "water_requirement_mm": 450,
+      "water_category": "Low",
+      "ideal_soil_types": ["Red Sandy Loam", "Medium Black", "Alluvial Loam"],
+      "ideal_ph_min": 6.5,
+      "ideal_ph_max": 7.8,
+      "investment_per_acre": 14500,
+      "expected_yield_quintals": 6.8,
+      "msp_per_quintal": 7550,
+      "market_price_per_quintal": 9200,
+      "sowing_window": "June 15 - July 15",
+      "selling_window": "December - February",
+      "risk_level": "Low-Medium",
+      "pest_risk": "Medium (Pod Borer)",
+      "market_demand": "Very High",
+      "suitability_reasons": [
+        "Low water footprint (450mm) - drought resilient taproot system",
+        "Exceptional open-market prices well above statutory MSP",
+        "Fixes atmospheric nitrogen, restoring soil fertility for next crop",
+        "Ideal for dryland and semi-arid tracts with low investment"
+      ],
+      "risk_caveats": [
+        "Requires preventive spraying against Pod Borer at 50% flowering",
+        "Long duration crop (150-180 days) needing intercropping patience",
+        "Sensitive to heavy water stagnation during pod-filling"
+      ]
+    },
+    {
+      "id": "CROP-004",
+      "name": "Maize (Corn)",
+      "category": "Coarse Cereals",
+      "seasons": ["Kharif", "Rabi"],
+      "water_requirement_mm": 500,
+      "water_category": "Medium-Low",
+      "ideal_soil_types": ["Red Sandy Loam", "Alluvial", "Black Cotton"],
+      "ideal_ph_min": 5.8,
+      "ideal_ph_max": 7.5,
+      "investment_per_acre": 17000,
+      "expected_yield_quintals": 24.0,
+      "msp_per_quintal": 2225,
+      "market_price_per_quintal": 2380,
+      "sowing_window": "June 15 - July 10 (Kharif) / Oct 15 - Nov 15 (Rabi)",
+      "selling_window": "October - November (Kharif) / Feb - March (Rabi)",
+      "risk_level": "Low",
+      "pest_risk": "Medium (Fall Armyworm)",
+      "market_demand": "High",
+      "suitability_reasons": [
+        "Short duration (95-105 days) facilitating rapid field turnaround",
+        "Heavy industrial demand from poultry feed and starch sectors",
+        "Highly responsive to organic and chemical nutrient inputs",
+        "Moderate water requirement with strong drought resistance"
+      ],
+      "risk_caveats": [
+        "Pheromone traps necessary to monitor Fall Armyworm early",
+        "Price fluctuations dependent on regional poultry industry demand"
+      ]
+    },
+    {
+      "id": "CROP-005",
+      "name": "Groundnut (Peanut)",
+      "category": "Oilseeds",
+      "seasons": ["Kharif", "Rabi"],
+      "water_requirement_mm": 450,
+      "water_category": "Low-Medium",
+      "ideal_soil_types": ["Red Sandy Loam", "Sandy Loam", "Alluvial Loam"],
+      "ideal_ph_min": 6.0,
+      "ideal_ph_max": 7.0,
+      "investment_per_acre": 19000,
+      "expected_yield_quintals": 9.0,
+      "msp_per_quintal": 6783,
+      "market_price_per_quintal": 7100,
+      "sowing_window": "June 20 - July 20 (Kharif) / Nov 1 - Dec 10 (Rabi)",
+      "selling_window": "October - November (Kharif) / March - April (Rabi)",
+      "risk_level": "Low-Medium",
+      "pest_risk": "Low-Medium (Tikka disease, White grub)",
+      "market_demand": "High",
+      "suitability_reasons": [
+        "Light friable red sandy soils facilitate easy peg penetration and pod development",
+        "National mission for oilseed self-sufficiency ensures stable demand",
+        "Adds organic matter and improves microbial soil health",
+        "Dual income from oil kernels and nutritious cattle fodder haulms"
+      ],
+      "risk_caveats": [
+        "High initial seed cost per acre (35-40 kg seeds required)",
+        "Gypsum application critical at flowering for pod filling"
+      ]
+    },
+    {
+      "id": "CROP-006",
+      "name": "Soybean",
+      "category": "Oilseeds / Pulses",
+      "seasons": ["Kharif"],
+      "water_requirement_mm": 500,
+      "water_category": "Medium",
+      "ideal_soil_types": ["Black Cotton", "Medium Black", "Clayey Loam"],
+      "ideal_ph_min": 6.2,
+      "ideal_ph_max": 7.5,
+      "investment_per_acre": 15500,
+      "expected_yield_quintals": 10.5,
+      "msp_per_quintal": 4892,
+      "market_price_per_quintal": 5150,
+      "sowing_window": "June 20 - July 15",
+      "selling_window": "October - December",
+      "risk_level": "Medium",
+      "pest_risk": "Medium (Girdle Beetle, Yellow Mosaic)",
+      "market_demand": "High",
+      "suitability_reasons": [
+        "Ideal for black soil belts with medium rainfall",
+        "Readily absorbed by crushing plants for oil & soymeal export",
+        "Short crop cycle of 90-100 days leaves time for Rabi chickpea",
+        "Restores organic nitrogen through Rhizobium nodulation"
+      ],
+      "risk_caveats": [
+        "Germination failure if dry spell occurs right after sowing",
+        "Requires certified seed inoculation before drilling"
+      ]
+    },
+    {
+      "id": "CROP-007",
+      "name": "Chilli",
+      "category": "Spices / Horticulture",
+      "seasons": ["Kharif", "Rabi"],
+      "water_requirement_mm": 700,
+      "water_category": "Medium-High",
+      "ideal_soil_types": ["Black Cotton", "Red Sandy Loam", "Alluvial Loam"],
+      "ideal_ph_min": 6.0,
+      "ideal_ph_max": 7.2,
+      "investment_per_acre": 48000,
+      "expected_yield_quintals": 18.0,
+      "msp_per_quintal": 0,
+      "market_price_per_quintal": 16500,
+      "sowing_window": "July 15 - August 30 (Transplanting)",
+      "selling_window": "January - May",
+      "risk_level": "High",
+      "pest_risk": "High (Thrips, Mites, Fruit Rot)",
+      "market_demand": "Very High",
+      "suitability_reasons": [
+        "Unmatched revenue potential (₹2.5L - ₹3.2L gross per acre)",
+        "Guntur & Warangal are world-renowned trade corridors for dried red chilli",
+        "Multiple pickings over a 4-month harvesting span",
+        "Export demand for high-capsaicin and oleoresin grades"
+      ],
+      "risk_caveats": [
+        "Substantial capital investment required for seedling trays, mulch & drip",
+        "Black Thrips (Thrips parvispinus) require strict IPM monitoring",
+        "Price swings based on international market arrivals"
+      ]
+    },
+    {
+      "id": "CROP-008",
+      "name": "Tomato",
+      "category": "Vegetables",
+      "seasons": ["Kharif", "Rabi", "Zaid"],
+      "water_requirement_mm": 550,
+      "water_category": "Medium",
+      "ideal_soil_types": ["Red Sandy Loam", "Alluvial", "Clayey Loam"],
+      "ideal_ph_min": 6.0,
+      "ideal_ph_max": 7.0,
+      "investment_per_acre": 35000,
+      "expected_yield_quintals": 120.0,
+      "msp_per_quintal": 0,
+      "market_price_per_quintal": 1400,
+      "sowing_window": "Year-round with irrigation",
+      "selling_window": "65-90 days after transplanting",
+      "risk_level": "High",
+      "pest_risk": "High (Early Blight, Leaf Curl Virus)",
+      "market_demand": "Moderate-High",
+      "suitability_reasons": [
+        "Continuous quick cash flow with bi-weekly harvesting",
+        "High tonnage production with staking/trellising systems",
+        "Strong local consumer demand in tier-1 and tier-2 city mandis"
+      ],
+      "risk_caveats": [
+        "High price volatility due to perishable nature without cold storage",
+        "Requires protective fungicide sprays during monsoons"
+      ]
+    },
+    {
+      "id": "CROP-009",
+      "name": "Wheat",
+      "category": "Cereals",
+      "seasons": ["Rabi"],
+      "water_requirement_mm": 450,
+      "water_category": "Medium",
+      "ideal_soil_types": ["Alluvial Loam", "Clayey Loam", "Black Cotton"],
+      "ideal_ph_min": 6.0,
+      "ideal_ph_max": 7.8,
+      "investment_per_acre": 16500,
+      "expected_yield_quintals": 21.0,
+      "msp_per_quintal": 2425,
+      "market_price_per_quintal": 2550,
+      "sowing_window": "November 1 - November 30",
+      "selling_window": "March - May",
+      "risk_level": "Low",
+      "pest_risk": "Low (Rusts, Aphids)",
+      "market_demand": "Very High",
+      "suitability_reasons": [
+        "Staple winter crop with reliable government procurement via FCI",
+        "Low disease incidence in temperate northern & central zones",
+        "Standardized mechanization from sowing to combine harvesting"
+      ],
+      "risk_caveats": [
+        "Late sowing (after Dec 10) causes terminal heat stress and shrivelled grain",
+        "Requires 4-5 timely irrigations at critical crown root initiation stages"
+      ]
+    },
+    {
+      "id": "CROP-010",
+      "name": "Bengal Gram (Chickpea / Chana)",
+      "category": "Pulses",
+      "seasons": ["Rabi"],
+      "water_requirement_mm": 350,
+      "water_category": "Low",
+      "ideal_soil_types": ["Black Cotton", "Medium Black", "Alluvial Loam"],
+      "ideal_ph_min": 6.5,
+      "ideal_ph_max": 8.2,
+      "investment_per_acre": 13000,
+      "expected_yield_quintals": 8.0,
+      "msp_per_quintal": 5650,
+      "market_price_per_quintal": 6200,
+      "sowing_window": "October 15 - November 20",
+      "selling_window": "February - April",
+      "risk_level": "Low-Medium",
+      "pest_risk": "Medium (Helicoverpa armigera, Wilt)",
+      "market_demand": "High",
+      "suitability_reasons": [
+        "Extremely low water requirement; thrives on residual moisture in black soils",
+        "Substantial pulse deficit in India ensures buoyant open market prices",
+        "Improves soil nitrogen balance naturally for subsequent summer crops"
+      ],
+      "risk_caveats": [
+        "Susceptible to Fusarium wilt in poorly drained soils",
+        "Pheromone trap placement needed for pod borer scouting"
+      ]
+    }
+  ],
+  "mandis": [
+    {
+      "id": "MANDI-001",
+      "name": "Warangal Enumamula Agricultural Market Yard",
+      "district": "Warangal",
+      "state": "Telangana",
+      "lat": 17.9784,
+      "lng": 79.6208,
+      "type": "Major APMC Regional Hub",
+      "avg_transport_cost_per_q_per_km": 4.5,
+      "commodities": {
+        "Cotton": { "price": 7920, "msp": 7521, "demand": "High", "supply": "Medium", "arrival_tonnes": 340 },
+        "Paddy (Rice)": { "price": 2480, "msp": 2300, "demand": "High", "supply": "High", "arrival_tonnes": 520 },
+        "Red Gram (Tur / Arhar)": { "price": 9450, "msp": 7550, "demand": "Very High", "supply": "Low", "arrival_tonnes": 110 },
+        "Maize (Corn)": { "price": 2410, "msp": 2225, "demand": "Medium", "supply": "High", "arrival_tonnes": 260 },
+        "Chilli": { "price": 17200, "msp": 0, "demand": "High", "supply": "Medium", "arrival_tonnes": 180 }
+      },
+      "price_history_6m": {
+        "Cotton": [7400, 7550, 7680, 7800, 7920, 7850],
+        "Paddy (Rice)": [2320, 2350, 2390, 2430, 2460, 2480],
+        "Red Gram (Tur / Arhar)": [8600, 8800, 9100, 9300, 9500, 9450]
+      }
+    },
+    {
+      "id": "MANDI-002",
+      "name": "Suryapet Agricultural Market Committee",
+      "district": "Suryapet",
+      "state": "Telangana",
+      "lat": 17.1439,
+      "lng": 79.6239,
+      "type": "District APMC Mandi",
+      "avg_transport_cost_per_q_per_km": 4.2,
+      "commodities": {
+        "Paddy (Rice)": { "price": 2450, "msp": 2300, "demand": "High", "supply": "High", "arrival_tonnes": 480 },
+        "Cotton": { "price": 7780, "msp": 7521, "demand": "Medium", "supply": "High", "arrival_tonnes": 220 },
+        "Red Gram (Tur / Arhar)": { "price": 9200, "msp": 7550, "demand": "High", "supply": "Medium", "arrival_tonnes": 80 },
+        "Groundnut (Peanut)": { "price": 7150, "msp": 6783, "demand": "Medium", "supply": "Medium", "arrival_tonnes": 95 }
+      },
+      "price_history_6m": {
+        "Paddy (Rice)": [2300, 2320, 2360, 2400, 2430, 2450],
+        "Cotton": [7350, 7480, 7600, 7700, 7820, 7780]
+      }
+    },
+    {
+      "id": "MANDI-003",
+      "name": "Khammam APMC Market Yard",
+      "district": "Khammam",
+      "state": "Telangana",
+      "lat": 17.2473,
+      "lng": 80.1514,
+      "type": "District APMC Mandi",
+      "avg_transport_cost_per_q_per_km": 4.0,
+      "commodities": {
+        "Cotton": { "price": 7880, "msp": 7521, "demand": "High", "supply": "Medium", "arrival_tonnes": 290 },
+        "Chilli": { "price": 16900, "msp": 0, "demand": "High", "supply": "High", "arrival_tonnes": 210 },
+        "Maize (Corn)": { "price": 2390, "msp": 2225, "demand": "Medium", "supply": "Medium", "arrival_tonnes": 150 }
+      },
+      "price_history_6m": {
+        "Cotton": [7380, 7500, 7650, 7780, 7900, 7880],
+        "Chilli": [15500, 15900, 16400, 16800, 17100, 16900]
+      }
+    },
+    {
+      "id": "MANDI-004",
+      "name": "Guntur Mirchi Yard (Asia's Largest Chilli Market)",
+      "district": "Guntur",
+      "state": "Andhra Pradesh",
+      "lat": 16.3067,
+      "lng": 80.4365,
+      "type": "National Commodity Exchange Hub",
+      "avg_transport_cost_per_q_per_km": 4.8,
+      "commodities": {
+        "Chilli": { "price": 18200, "msp": 0, "demand": "Very High", "supply": "High", "arrival_tonnes": 850 },
+        "Cotton": { "price": 7950, "msp": 7521, "demand": "High", "supply": "Medium", "arrival_tonnes": 320 },
+        "Paddy (Rice)": { "price": 2510, "msp": 2300, "demand": "High", "supply": "Very High", "arrival_tonnes": 680 }
+      },
+      "price_history_6m": {
+        "Chilli": [16200, 16800, 17400, 17900, 18500, 18200],
+        "Cotton": [7450, 7600, 7750, 7880, 8000, 7950]
+      }
+    },
+    {
+      "id": "MANDI-005",
+      "name": "Solapur APMC Yard",
+      "district": "Solapur",
+      "state": "Maharashtra",
+      "lat": 17.6599,
+      "lng": 75.9064,
+      "type": "Major Regional Mandi",
+      "avg_transport_cost_per_q_per_km": 4.3,
+      "commodities": {
+        "Soybean": { "price": 5240, "msp": 4892, "demand": "High", "supply": "Medium", "arrival_tonnes": 410 },
+        "Bengal Gram (Chickpea / Chana)": { "price": 6350, "msp": 5650, "demand": "High", "supply": "Low", "arrival_tonnes": 140 },
+        "Groundnut (Peanut)": { "price": 7280, "msp": 6783, "demand": "Medium", "supply": "Medium", "arrival_tonnes": 120 }
+      },
+      "price_history_6m": {
+        "Soybean": [4750, 4850, 5000, 5150, 5300, 5240],
+        "Bengal Gram (Chickpea / Chana)": [5700, 5850, 6050, 6200, 6400, 6350]
+      }
+    },
+    {
+      "id": "MANDI-006",
+      "name": "Lucknow Naveen Galla Mandi",
+      "district": "Lucknow",
+      "state": "Uttar Pradesh",
+      "lat": 26.8467,
+      "lng": 80.9462,
+      "type": "State Capital APMC Mandi",
+      "avg_transport_cost_per_q_per_km": 3.9,
+      "commodities": {
+        "Wheat": { "price": 2580, "msp": 2425, "demand": "Very High", "supply": "High", "arrival_tonnes": 720 },
+        "Paddy (Rice)": { "price": 2420, "msp": 2300, "demand": "High", "supply": "High", "arrival_tonnes": 610 },
+        "Tomato": { "price": 1550, "msp": 0, "demand": "High", "supply": "Medium", "arrival_tonnes": 190 }
+      },
+      "price_history_6m": {
+        "Wheat": [2380, 2420, 2470, 2520, 2560, 2580]
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "INP-001",
+      "name": "Neem Coated Urea (45 kg Bag)",
+      "category": "Fertilizers",
+      "price_inr": 268,
+      "unit": "45 kg Bag",
+      "stock_status": "Shortage Alert",
+      "supplier_name": "Warangal Primary Agri Co-op Society (PACS)",
+      "village": "Geesugonda",
+      "distance_km": 2.5,
+      "recommended_dosage": "90 kg/acre split into basal & tillering stages",
+      "alert_note": "Government subsidized quota limited. AEO advisory: Supplement with Nano Urea spray."
+    },
+    {
+      "id": "INP-002",
+      "name": "DAP - Di-Ammonium Phosphate (18:46:0)",
+      "category": "Fertilizers",
+      "price_inr": 1350,
+      "unit": "50 kg Bag",
+      "stock_status": "In Stock",
+      "supplier_name": "IFFCO Kisan Seva Kendra",
+      "village": "Geesugonda",
+      "distance_km": 4.1,
+      "recommended_dosage": "50 kg/acre as basal placement during final ploughing",
+      "alert_note": "Adequate buffer stock available for Kharif sowing."
+    },
+    {
+      "id": "INP-003",
+      "name": "Bollgard II Hybrid Cotton Seed (BG-II)",
+      "category": "Seeds",
+      "price_inr": 864,
+      "unit": "450g Packet",
+      "stock_status": "In Stock",
+      "supplier_name": "Sri Lakshmi Agri Inputs Agency",
+      "village": "Warangal Outskirts",
+      "distance_km": 7.8,
+      "recommended_dosage": "2 packets (900g) per acre with 10% non-Bt refuge rows",
+      "alert_note": "Certified seed lots tested for 95% germination rate."
+    },
+    {
+      "id": "INP-004",
+      "name": "Paddy RNR 15048 (Telangana Sona) Certified Seed",
+      "category": "Seeds",
+      "price_inr": 920,
+      "unit": "25 kg Bag",
+      "stock_status": "In Stock",
+      "supplier_name": "Telangana State Seed Development Corporation (TSSDC)",
+      "village": "Warangal Rural",
+      "distance_km": 6.2,
+      "recommended_dosage": "25 kg/acre for transplanted puddle field",
+      "alert_note": "Low glycemic index fine grain variety with high mill recovery."
+    },
+    {
+      "id": "INP-005",
+      "name": "Red Gram 'Asha' (ICPL 87119) Certified Seed",
+      "category": "Seeds",
+      "price_inr": 720,
+      "unit": "5 kg Bag",
+      "stock_status": "In Stock",
+      "supplier_name": "Warangal PACS",
+      "village": "Geesugonda",
+      "distance_km": 2.5,
+      "recommended_dosage": "6 kg/acre in 5ft ridge spacing",
+      "alert_note": "Wilt-resistant medium duration variety."
+    },
+    {
+      "id": "INP-006",
+      "name": "Neem Oil 10,000 PPM (Cold Pressed Botanical)",
+      "category": "Organic / Bio-Pesticides",
+      "price_inr": 580,
+      "unit": "1 Litre Bottle",
+      "stock_status": "In Stock",
+      "supplier_name": "Eco-Agri Center Warangal",
+      "village": "Geesugonda",
+      "distance_km": 3.4,
+      "recommended_dosage": "3-4 ml per litre water for sucking pest deterrence",
+      "alert_note": "Recommended by AEO as first-line IPM response before synthetic chemicals."
+    },
+    {
+      "id": "INP-007",
+      "name": "Trichoderma Viride Bio-Fungicide (1% WP)",
+      "category": "Bio-Control",
+      "price_inr": 180,
+      "unit": "1 kg Pack",
+      "stock_status": "In Stock",
+      "supplier_name": "Warangal PACS",
+      "village": "Geesugonda",
+      "distance_km": 2.5,
+      "recommended_dosage": "Seed treatment 10g/kg or 2.5kg mixed with farmyard manure per acre",
+      "alert_note": "Crucial for root rot and damping-off prevention in nursery beds."
+    },
+    {
+      "id": "INP-008",
+      "name": "Micro-Irrigation Drip Lateral Inline Kit (16mm, 40cm spacing)",
+      "category": "Irrigation Equipment",
+      "price_inr": 14200,
+      "unit": "Per Acre Set",
+      "stock_status": "Low Stock",
+      "supplier_name": "Jain Irrigation Authorized Dealer",
+      "village": "Warangal City",
+      "distance_km": 11.0,
+      "recommended_dosage": "1 kit per acre under PMKSY subsidy (up to 90% subsidy for SC/ST, 80% for small farmers)",
+      "alert_note": "Eligible for immediate installation with PMKSY state registration slip."
+    }
+  ],
+  "government_schemes": [
+    {
+      "id": "SCH-001",
+      "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+      "category": "Financial Assistance",
+      "state_scope": "All India",
+      "eligible_land_holding": "All landholding farmer families",
+      "purpose": "Direct income support to meet domestic and agricultural input requirements.",
+      "benefits": "₹6,000 per year paid in three equal 4-monthly installments of ₹2,000 each directly into Aadhaar-seeded bank accounts.",
+      "eligibility": "Farmer families with cultivable land in land records. Excludes institutional landholders and constitutional post holders.",
+      "documents_required": ["Aadhaar Card", "Land Pattadar Passbook / Record of Rights (Pahani)", "Bank Account Details with NPCI Aadhaar seeding"],
+      "application_process": "Register online at pmkisan.gov.in or through local Village Revenue Officer / Common Service Center (CSC).",
+      "official_source": "Ministry of Agriculture & Farmers Welfare, Govt of India (pmkisan.gov.in)",
+      "status": "Active"
+    },
+    {
+      "id": "SCH-002",
+      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "category": "Crop Insurance",
+      "state_scope": "All India",
+      "eligible_land_holding": "All farmers growing notified crops in notified areas",
+      "purpose": "Comprehensive insurance coverage against non-preventable natural risks from pre-sowing to post-harvest.",
+      "benefits": "Maximum farmer premium share capped at 2.0% for Kharif food/oilseeds, 1.5% for Rabi, and 5% for commercial/horticultural crops. Balance premium subsidized equally by Central and State Govts.",
+      "eligibility": "Both loanee and non-loanee farmers cultivating notified crops in notified village clusters.",
+      "documents_required": ["Land Possession Certificate / Title Deed", "Sowing Certificate issued by Village AEO / Revenue", "Aadhaar Card", "Bank Passbook"],
+      "application_process": "Apply via National Crop Insurance Portal (pmfby.gov.in), Primary Agri Credit Societies, or bank branch before cutoff date.",
+      "official_source": "Department of Agriculture and Farmers Welfare (pmfby.gov.in)",
+      "status": "Active"
+    },
+    {
+      "id": "SCH-003",
+      "name": "PM Krishi Sinchayee Yojana - Per Drop More Crop (PDMC)",
+      "category": "Irrigation",
+      "state_scope": "All India",
+      "eligible_land_holding": "All farmers with assured water source",
+      "purpose": "Enhancing water use efficiency through drip and sprinkler micro-irrigation systems.",
+      "benefits": "Financial assistance of 55% for small/marginal farmers and 45% for other farmers on micro-irrigation equipment (up to 80-90% subsidy in select states like Telangana/AP).",
+      "eligibility": "Farmers holding valid agricultural land title with functional borewell, open well, or farm pond.",
+      "documents_required": ["Land Document (1-B/Pahani)", "Soil & Water Test Report", "Borewell/Water Source Certificate", "Aadhaar & Bank Passbook"],
+      "application_process": "Submit application through State Horticulture or Micro-Irrigation Portal through Village AEO endorsement.",
+      "official_source": "Department of Agriculture & Farmers Welfare (pmksy.gov.in)",
+      "status": "Active"
+    },
+    {
+      "id": "SCH-004",
+      "name": "Rythu Bharosa / Rythu Bandhu Investment Support",
+      "category": "Financial Assistance",
+      "state_scope": "Telangana / Andhra Pradesh",
+      "eligible_land_holding": "Pattadar farmers of all holding sizes",
+      "purpose": "Hassle-free crop investment support directly to farmers' bank accounts ahead of sowing season.",
+      "benefits": "₹10,000 to ₹15,000 per acre per year (₹5,000 - ₹7,500/acre/season) for purchase of seeds, fertilizers, and field labor.",
+      "eligibility": "Resident agricultural landholders having digitised Dharani/Webland title deeds.",
+      "documents_required": ["Pattadar Passbook", "Aadhaar Card", "Active Bank IFSC & Account"],
+      "application_process": "Automatic DBT rollout based on digitized state land database under Agriculture Department supervision.",
+      "official_source": "Department of Agriculture, State Government",
+      "status": "Active"
+    },
+    {
+      "id": "SCH-005",
+      "name": "Sub-Mission on Agricultural Mechanization (SMAM)",
+      "category": "Equipment",
+      "state_scope": "All India",
+      "eligible_land_holding": "Small, marginal, SC/ST and women farmers prioritized",
+      "purpose": "Promoting farm mechanization to overcome rural labor shortage and boost operational efficiency.",
+      "benefits": "40% to 50% capital subsidy on tractors, power tillers, seed drills, multi-crop threshers, and drone sprayers.",
+      "eligibility": "Individual farmers and Farmer Producer Organizations (FPOs) registered on the national portal.",
+      "documents_required": ["Aadhaar", "Land Records", "Bank Statement", "Quotation from authorized implement dealer"],
+      "application_process": "Apply online at agrimachinery.nic.in; sanctioned in order of transparent online seniority.",
+      "official_source": "Mechanization & Technology Division, MoA&FW (agrimachinery.nic.in)",
+      "status": "Active"
+    },
+    {
+      "id": "SCH-006",
+      "name": "Soil Health Card Scheme (SHC)",
+      "category": "Soil",
+      "state_scope": "All India",
+      "eligible_land_holding": "All farmers",
+      "purpose": "Issuing comprehensive soil nutrient cards to optimize fertilizer usage and restore soil biology.",
+      "benefits": "Free grid-based soil sampling and analysis across 12 parameters (N, P, K, S, Zn, Fe, Cu, Mn, Bo, pH, EC, OC) with crop-specific fertilizer dosage guidelines.",
+      "eligibility": "Every resident farmer in participating village clusters.",
+      "documents_required": ["Survey Number details", "Farmer Aadhaar", "Mobile Number"],
+      "application_process": "Village AEO coordinates sample collection during post-harvest fallow window.",
+      "official_source": "Ministry of Agriculture & Farmers Welfare (soilhealth.dac.gov.in)",
+      "status": "Active"
+    },
+    {
+      "id": "SCH-007",
+      "name": "Kisan Credit Card (KCC) Scheme with Interest Subvention",
+      "category": "Farmer Welfare",
+      "state_scope": "All India",
+      "eligible_land_holding": "Owner cultivators, tenant farmers, sharecroppers",
+      "purpose": "Adequate and timely short-term credit support for crop cultivation, post-harvest expenses, and farm asset maintenance.",
+      "benefits": "Short-term production credit up to ₹3,00,000 at an effective interest rate of 4% per annum (upon prompt 3% prompt repayment incentive). Collateral-free limit up to ₹1.60 Lakh.",
+      "eligibility": "All farmers, individual or joint borrowers, SHGs, and tenant cultivators.",
+      "documents_required": ["Land holding documents (Pahani / Khasra)", "Identity & Address Proof (Aadhaar/Voter ID)", "Affidavit of non-encumbrance"],
+      "application_process": "Submit 1-page simplified KCC form at local cooperative or commercial bank branch.",
+      "official_source": "NABARD & Reserve Bank of India",
+      "status": "Active"
+    },
+    {
+      "id": "SCH-008",
+      "name": "Paramparagat Krishi Vikas Yojana (PKVY)",
+      "category": "Farmer Welfare",
+      "state_scope": "All India",
+      "eligible_land_holding": "Cluster-based farmer groups (minimum 20 hectares)",
+      "purpose": "Promoting commercial organic farming through PGS certification and direct input support.",
+      "benefits": "₹50,000 per hectare for 3 years, of which ₹31,000 (62%) is directly transferred to farmers for organic seeds, bio-fertilizers, and botanical extracts.",
+      "eligibility": "Farmers willing to adopt organic agricultural practices in contiguous village blocks.",
+      "documents_required": ["Group Formation Resolution", "Aadhaar", "Land Records"],
+      "application_process": "Through Regional Council or State Agriculture Department organic wing.",
+      "official_source": "National Centre of Organic Farming (pgsindia-ncof.gov.in)",
+      "status": "Active"
+    }
+  ],
+  "disease_presets": [
+    {
+      "id": "DIS-001",
+      "crop_name": "Paddy (Rice)",
+      "condition": "Rice Blast (Magnaporthe oryzae)",
+      "confidence": 94,
+      "severity": "High",
+      "symptoms": "Spindle-shaped lesions with gray-white centers and brownish margins on leaf blades. Lesions coalesce causing total leaf desiccation.",
+      "organic_remedies": [
+        "Spray Pseudomonas fluorescens @ 10g per litre water at first sign of lesions",
+        "Apply 5% neem seed kernel extract (NSKE) during cool morning hours",
+        "Avoid excessive basal or top-dressed nitrogenous fertilizers"
+      ],
+      "chemical_remedies": [
+        "Foliar spray of Tricyclazole 75% WP @ 0.6g/L or Isoprothiolane 40% EC @ 1.5ml/L",
+        "Repeat after 10-12 days if damp cloudy conditions persist"
+      ],
+      "preventive_advice": "Maintain balanced N-P-K ratio (120:60:40 kg/ha) with split nitrogen applications and drain excess standing water temporarily."
+    },
+    {
+      "id": "DIS-002",
+      "crop_name": "Cotton",
+      "condition": "Pink Bollworm & Leaf Curl Virus",
+      "confidence": 89,
+      "severity": "High",
+      "symptoms": "Rosetted flowers, premature boll opening, upward leaf curling with thickening of leaf veins and enations.",
+      "organic_remedies": [
+        "Erect 8-10 Pheromone traps per acre to monitor moth catches (>8 moths/trap for 3 consecutive nights)",
+        "Release Trichogramma egg parasitoids @ 60,000/acre at weekly intervals",
+        "Spray 10,000 ppm Neem oil @ 3ml/L against early instars and whitefly vectors"
+      ],
+      "chemical_remedies": [
+        "If economic threshold is exceeded: Spray Profenophos 50% EC @ 2ml/L or Emamectin Benzoate 5% SG @ 0.5g/L",
+        "For whitefly vector: Diafenthiuron 50% WP @ 1.2g/L"
+      ],
+      "preventive_advice": "Destroy cotton crop residue immediately after final picking; avoid ratoon cropping; plant non-Bt refuge border rows."
+    },
+    {
+      "id": "DIS-003",
+      "crop_name": "Tomato",
+      "condition": "Early Blight (Alternaria solani)",
+      "confidence": 92,
+      "severity": "Medium",
+      "symptoms": "Concentric rings ('target board' appearance) on lower mature leaves, surrounded by yellow halos, progressing upwards.",
+      "organic_remedies": [
+        "Remove and burn infected lower leaves immediately to restrict spore splash",
+        "Foliar spray with Trichoderma harzianum @ 5g/L mixed with bio-potassium soap",
+        "Apply copper-based biological spray or cow-urine fermented liquid"
+      ],
+      "chemical_remedies": [
+        "Spray Mancozeb 75% WP @ 2.5g/L or Azoxystrobin 23% SC @ 1ml/L water"
+      ],
+      "preventive_advice": "Mulch soil surface with straw or black plastic film to prevent soil splash on lower foliage; irrigate at root level with drip."
+    },
+    {
+      "id": "DIS-004",
+      "crop_name": "Wheat",
+      "condition": "Healthy Crop (No Disease Detected)",
+      "confidence": 98,
+      "severity": "None",
+      "symptoms": "Vigorous green leaves, sturdy tillering, uniform canopy development without fungal sporulation or chlorotic streaks.",
+      "organic_remedies": [
+        "Continue routine balanced nutrition and prophylactic bio-tonic sprays"
+      ],
+      "chemical_remedies": [
+        "No chemical intervention required. Conserve beneficial ladybird beetles and spiders."
+      ],
+      "preventive_advice": "Ensure timely second irrigation at maximum tillering stage (40-45 DAS) and monitor crown root health."
+    }
+  ],
+  "users": {
+    "farmers": [
+      {
+        "id": "FARMER-001",
+        "name": "Ramesh Patel",
+        "mobile": "+91 98480 12345",
+        "preferred_language": "English",
+        "state": "Telangana",
+        "district": "Warangal Rural",
+        "village": "Geesugonda",
+        "village_id": "VIL-001",
+        "land_area_acres": 3.5,
+        "land_type": "Wetland & Dryland Mix",
+        "soil_type": "Red Sandy Loam",
+        "soil_ph": 6.8,
+        "irrigation_type": "Borewell with Drip",
+        "water_source": "Borewell",
+        "farming_season": "Kharif",
+        "previous_crop": "Cotton",
+        "current_crop": "Cotton",
+        "investment_capacity_inr": 80000,
+        "nearby_mandi_id": "MANDI-001",
+        "nearby_mandi_distance_km": 14.5,
+        "farming_challenges": ["Input cost escalation", "Pink bollworm risk", "Price fluctuation at mandi"],
+        "assigned_aeo_id": "AEO-001"
+      },
+      {
+        "id": "FARMER-002",
+        "name": "Venkat Rao",
+        "mobile": "+91 94401 56789",
+        "preferred_language": "Telugu",
+        "state": "Andhra Pradesh",
+        "district": "Guntur",
+        "village": "Tenali Rural",
+        "village_id": "VIL-004",
+        "land_area_acres": 5.0,
+        "land_type": "Canal Wet Land",
+        "soil_type": "Alluvial",
+        "soil_ph": 7.2,
+        "irrigation_type": "Canal Irrigated",
+        "water_source": "Krishna Canal",
+        "farming_season": "Kharif",
+        "previous_crop": "Paddy (Rice)",
+        "current_crop": "Chilli",
+        "investment_capacity_inr": 160000,
+        "nearby_mandi_id": "MANDI-004",
+        "nearby_mandi_distance_km": 22.0,
+        "farming_challenges": ["Black Thrips incidence", "High fertilizer prices"],
+        "assigned_aeo_id": "AEO-002"
+      },
+      {
+        "id": "FARMER-003",
+        "name": "Ananya Patil",
+        "mobile": "+91 99220 34567",
+        "preferred_language": "Hindi",
+        "state": "Maharashtra",
+        "district": "Solapur",
+        "village": "Barshi Rural",
+        "village_id": "VIL-005",
+        "land_area_acres": 2.5,
+        "land_type": "Dryland Semi-Arid",
+        "soil_type": "Medium Black",
+        "soil_ph": 7.4,
+        "irrigation_type": "Borewell / Rainfed",
+        "water_source": "Borewell",
+        "farming_season": "Kharif",
+        "previous_crop": "Soybean",
+        "current_crop": "Bengal Gram (Chickpea / Chana)",
+        "investment_capacity_inr": 45000,
+        "nearby_mandi_id": "MANDI-005",
+        "nearby_mandi_distance_km": 18.0,
+        "farming_challenges": ["Erratic monsoon rainfall", "Water stress in mid-season"],
+        "assigned_aeo_id": "AEO-003"
+      }
+    ],
+    "aeos": [
+      {
+        "id": "AEO-001",
+        "name": "K. Surekha",
+        "designation": "Agricultural Extension Officer",
+        "mobile": "+91 94900 88123",
+        "email": "k.surekha@agri.telangana.gov.in",
+        "jurisdiction": "Warangal Rural Circle",
+        "assigned_villages": ["Geesugonda", "Duggondi", "Parvathagiri"],
+        "assigned_village_ids": ["VIL-001", "VIL-002", "VIL-003"],
+        "active_farmers_count": 814,
+        "office_location": "Rythu Vedika, Geesugonda Mandalam"
+      },
+      {
+        "id": "AEO-002",
+        "name": "M. Narayana",
+        "designation": "Agricultural Extension Officer",
+        "mobile": "+91 94900 77456",
+        "email": "m.narayana@agri.ap.gov.in",
+        "jurisdiction": "Guntur East Circle",
+        "assigned_villages": ["Tenali Rural"],
+        "assigned_village_ids": ["VIL-004"],
+        "active_farmers_count": 395,
+        "office_location": "Rythu Bharosa Kendra, Tenali"
+      },
+      {
+        "id": "AEO-003",
+        "name": "S. Kulkarni",
+        "designation": "Agricultural Extension Officer",
+        "mobile": "+91 94220 11234",
+        "email": "s.kulkarni@krishi.maharashtra.gov.in",
+        "jurisdiction": "Solapur North Circle",
+        "assigned_villages": ["Barshi Rural"],
+        "assigned_village_ids": ["VIL-005"],
+        "active_farmers_count": 270,
+        "office_location": "Taluka Krishi Adhikari Office, Barshi"
+      }
+    ],
+    "admins": [
+      {
+        "id": "ADMIN-001",
+        "name": "National Agriculture Intelligence Directorate",
+        "role": "Super Admin",
+        "email": "admin@kisancredit.gov.in"
+      }
+    ]
+  },
+  "aeo_advisories": [
+    {
+      "id": "ADV-001",
+      "aeo_id": "AEO-001",
+      "aeo_name": "K. Surekha (AEO Warangal)",
+      "village_id": "VIL-001",
+      "village_name": "Geesugonda",
+      "crop_focus": "Cotton & Red Gram",
+      "headline": "Pre-Monsoon Drainage & Pheromone Trap Installation Advisory",
+      "content": "Heavy shower predicted between Sept 12-16. All cotton growers in Geesugonda & Duggondi are advised to clear field perimeter drainage channels to avoid root waterlogging. Install 8 pink bollworm pheromone traps per acre immediately.",
+      "severity": "High",
+      "created_at": "2026-09-08T10:30:00Z"
+    },
+    {
+      "id": "ADV-002",
+      "aeo_id": "AEO-001",
+      "aeo_name": "K. Surekha (AEO Warangal)",
+      "village_id": "VIL-001",
+      "village_name": "Geesugonda",
+      "crop_focus": "Paddy (Rice)",
+      "headline": "Urea Conservation & Foliar Nano Urea Advisory",
+      "content": "Due to temporary urea logistics delay at regional depot, farmers are advised not to over-apply nitrogen. Use foliar spray of Nano Urea (4ml/litre) at 30 and 45 days after transplanting for higher nitrogen assimilation.",
+      "severity": "Medium",
+      "created_at": "2026-09-09T14:15:00Z"
+    }
+  ],
+  "farmer_queries": [
+    {
+      "id": "QRY-001",
+      "farmer_id": "FARMER-001",
+      "farmer_name": "Ramesh Patel",
+      "village": "Geesugonda",
+      "crop": "Cotton",
+      "subject": "Square dropping and pink worm sighting in 45-day crop",
+      "status": "Pending Review",
+      "submitted_at": "2026-09-09T18:20:00Z"
+    },
+    {
+      "id": "QRY-002",
+      "farmer_id": "FARMER-002",
+      "farmer_name": "Venkat Rao",
+      "village": "Tenali Rural",
+      "crop": "Chilli",
+      "subject": "Upward leaf curl in nursery beds; suspected whitefly vector",
+      "status": "Resolved",
+      "aeo_response": "Advised installing yellow sticky traps @ 20/acre and spraying Neem oil 10,000 ppm @ 3ml/L.",
+      "submitted_at": "2026-09-07T09:10:00Z"
+    }
+  ],
+  "historical_village_trends": [
+    {
+      "year": "2022",
+      "village_id": "VIL-001",
+      "cotton_acres": 680,
+      "paddy_acres": 340,
+      "pulses_acres": 180,
+      "avg_yield_cotton_q": 8.8,
+      "avg_yield_paddy_q": 25.2,
+      "rainfall_mm": 910
+    },
+    {
+      "year": "2023",
+      "village_id": "VIL-001",
+      "cotton_acres": 640,
+      "paddy_acres": 380,
+      "pulses_acres": 190,
+      "avg_yield_cotton_q": 8.4,
+      "avg_yield_paddy_q": 26.0,
+      "rainfall_mm": 860
+    },
+    {
+      "year": "2024",
+      "village_id": "VIL-001",
+      "cotton_acres": 610,
+      "paddy_acres": 410,
+      "pulses_acres": 210,
+      "avg_yield_cotton_q": 9.2,
+      "avg_yield_paddy_q": 26.8,
+      "rainfall_mm": 940
+    },
+    {
+      "year": "2025",
+      "village_id": "VIL-001",
+      "cotton_acres": 590,
+      "paddy_acres": 430,
+      "pulses_acres": 220,
+      "avg_yield_cotton_q": 9.5,
+      "avg_yield_paddy_q": 27.2,
+      "rainfall_mm": 980
+    }
+  ]
+}
