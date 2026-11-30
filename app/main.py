@@ -22,8 +22,10 @@ BASE_DIR = Path(__file__).resolve().parent
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    init_db()
-    print("Supabase PostgreSQL tables initialized successfully.")
+    try:
+        init_db()
+    except Exception as exc:
+        print(f"Database initialization unavailable: {exc}")
     yield
 
 app = FastAPI(
