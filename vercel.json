@@ -1,9 +1,15 @@
 {
-  "buildCommand": "pip install -r requirements.txt",
-  "rewrites": [
+  "buildCommand": "python -m pip install -r requirements.txt",
+  "builds": [
     {
-      "source": "/(.*)",
-      "destination": "/api/index"
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
     }
   ]
 }
