@@ -12,6 +12,8 @@ from app.models.db_models import Base, FarmerDB
 database_url = settings.DATABASE_URL
 if database_url.startswith("postgres://"):
     database_url = database_url.replace("postgres://", "postgresql://", 1)
+if database_url.startswith("postgresql://"):
+    database_url = database_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
 # Vercel filesystem is read-only except /tmp. Use a writable SQLite database
 # for serverless deployments when no external DATABASE_URL is configured.
