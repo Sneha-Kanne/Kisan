@@ -9,7 +9,19 @@ def test_health_check():
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "online"
-    assert "Kisan Credit" in data["app"]
+    assert "Kisan" in data["app"]
+
+def test_startup_initializes_database(monkeypatch):
+    from app import main
+
+    initialized = []
+    monkeypatch.setattr(main, "init_db", lambda: initialized.append(True))
+
+    with TestClient(main.app) as startup_client:
+        response = startup_client.get("/health")
+
+    assert response.status_code == 200
+    assert initialized == [True]
 
 def test_auth_roles():
     response = client.get("/api/auth/roles")
@@ -20,7 +32,9 @@ def test_auth_roles():
     assert "ADMIN" in data["roles"]
     assert len(data["demo_accounts"]["farmers"]) >= 3
 
-def test_farmer_onboarding_and_retrieval():
+def test_farmer_onboarding_and_retrieval(monkeypatch):
+    from app.routers import farmers
+
     new_farmer_payload = {
         "name": "Subba Rao",
         "mobile": "+91 98765 00001",
@@ -41,6 +55,14 @@ def test_farmer_onboarding_and_retrieval():
         "investment_capacity_inr": 75000,
         "farming_challenges": ["Whitefly attack", "Urea shortage"]
     }
+    created_farmer = {"id": "FARMER-TEST", **new_farmer_payload}
+    monkeypatch.setattr(farmers.db, "create_farmer", lambda payload: created_farmer)
+    monkeypatch.setattr(
+        farmers.db,
+        "get_farmer",
+        lambda farmer_id: created_farmer if farmer_id == created_farmer["id"] else None,
+    )
+
     create_res = client.post("/api/farmers", json=new_farmer_payload)
     assert create_res.status_code == 200
     created = create_res.json()
@@ -50,6 +72,16 @@ def test_farmer_onboarding_and_retrieval():
     get_res = client.get(f"/api/farmers/{created['id']}")
     assert get_res.status_code == 200
     assert get_res.json()["name"] == "Subba Rao"
+
+    from sqlalchemy.exc import IntegrityError
+
+    def raise_duplicate_error(payload):
+        raise IntegrityError("insert", {}, Exception("duplicate mobile"))
+
+    monkeypatch.setattr(farmers.db, "create_farmer", raise_duplicate_error)
+    duplicate_res = client.post("/api/farmers", json=new_farmer_payload)
+    assert duplicate_res.status_code == 409
+    assert duplicate_res.json()["detail"] == "A farmer with this mobile number is already registered."
 
 def test_recommendation_engine_explainability():
     # 1. Base test for FARMER-001 (Kharif, Red Sandy Loam, Borewell with Drip)
@@ -196,6 +228,59 @@ def test_government_schemes():
     data = res.json()
     assert data["total_count"] > 0
     assert any("PM-KISAN" in s["name"] for s in data["schemes"])
+
+def test_scheme_eligibility_check(monkeypatch):
+    from app.routers import schemes_eligibility
+
+    farmer = {"id": "FARMER-TEST"}
+    eligible_schemes = [{"id": "SCHEME-001", "eligibility_status": "Likely Eligible"}]
+    monkeypatch.setattr(schemes_eligibility.db, "get_farmer", lambda farmer_id: farmer)
+    monkeypatch.setattr(
+        schemes_eligibility.db,
+        "check_scheme_eligibility",
+        lambda farmer_profile: eligible_schemes if farmer_profile is farmer else [],
+    )
+
+    response = client.get("/api/schemes-eligibility/check/FARMER-TEST")
+    assert response.status_code == 200
+    assert response.json() == eligible_schemes
+
+    monkeypatch.setattr(schemes_eligibility.db, "get_farmer", lambda farmer_id: None)
+    missing_response = client.get("/api/schemes-eligibility/check/UNKNOWN")
+    assert missing_response.status_code == 200
+    assert missing_response.json() == {"error": "Farmer not found"}
+
+def test_satellite_ndvi_history(monkeypatch):
+    from app.routers import satellite
+
+    monkeypatch.setattr(
+        satellite.db,
+        "get_farmer",
+        lambda farmer_id: {
+            "id": farmer_id,
+            "current_crop": "Cotton",
+            "village": "Geesugonda",
+            "state": "Telangana",
+        },
+    )
+    monkeypatch.setattr(satellite.random, "uniform", lambda start, end: 0.0)
+    monkeypatch.setattr(satellite.random, "random", lambda: 1.0)
+
+    response = client.get("/api/satellite/ndvi/FARMER-TEST")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["crop"] == "Cotton"
+    assert data["location"] == "Geesugonda, Telangana"
+    assert len(data["ndvi_timeline"]) == 31
+    assert all(0 <= point["ndvi"] <= 1 for point in data["ndvi_timeline"])
+    assert all(point["cloud_cover"] is False for point in data["ndvi_timeline"])
+    assert data["health_status"] == "Healthy"
+    assert "simulated" in data["disclaimer"].lower()
+
+    monkeypatch.setattr(satellite.db, "get_farmer", lambda farmer_id: None)
+    missing_response = client.get("/api/satellite/ndvi/UNKNOWN")
+    assert missing_response.status_code == 404
+    assert missing_response.json()["detail"] == "Farmer not found"
 
 def test_kisan_ai_advisor():
     # English query

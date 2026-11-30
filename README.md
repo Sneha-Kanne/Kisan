@@ -1,176 +1,187 @@
-# Kisan Credit - AI-Powered Farm Decision & Market Intelligence
+# Kisan - Agricultural Decision Support & Market Intelligence
 
-> **Tagline**: *"AI-Powered Farm Decision & Market Intelligence"*  
-> **Important Notice**: This is **NOT** a banking or credit-score application. The primary mission of "Kisan Credit" is localized agricultural decision support, farm intelligence, and market realization for small and marginal farmers across rural India.
+Kisan is a multilingual web application for agricultural decision support, farm management, market intelligence, and coordination between farmers, Agricultural Extension Officers (AEOs), and platform administrators. It is implemented as a FastAPI backend with a browser-based single-page frontend.
 
----
+## 1. What the application provides
 
-## 1. Project Overview
+- Progressive farmer onboarding and profile retrieval.
+- Explainable crop recommendations with a 9-factor score breakdown.
+- Side-by-side farm decision simulation under price, yield, investment, and land-area changes.
+- Market arbitrage analysis for selecting a mandi based on spot price and transport cost.
+- Input availability and shortage alerts.
+- Crop health risk scoring and demo disease presets.
+- Government scheme directory and basic eligibility checks.
+- A Kisan AI advisor with English, Hindi, and Telugu support.
+- An AEO portal for recommendation review, advisories, and farmer queries.
+- An admin portal with platform metrics and village registry data.
+- Weather forecasts and alerts.
+- Crop lifecycle, farming calendar, and harvest record tracking.
+- Financial analytics, sales history, and buyer listings.
+- Satellite NDVI vegetation monitoring using simulated data.
+- A workspace portal chooser for Farmer, AEO, and Admin roles, with a switch-workspace control.
+- Scheme eligibility checks.
 
-Small and marginal farmers across rural India often make critical decisions—what to grow, when to sow, how much capital to invest, where to purchase inputs, how to manage pest risks, and where to sell produce—using fragmented, incomplete information.
+## 2. Technology stack
 
-While **Agricultural Extension Officers (AEOs)** possess invaluable localized expertise regarding soil types, water tables, seed varieties, pest dynamics, and mandi rates, they cannot physically visit every smallholder farmer in real-time.
+- Backend: Python, FastAPI, Pydantic v2, Uvicorn, SQLAlchemy, Jinja2, Requests.
+- Frontend: HTML5, Tailwind CSS (CDN), Chart.js, Web Speech API (speech recognition and synthesis).
+- Persistence: PostgreSQL through `DATABASE_URL` for farmer records; in-memory data structures loaded from `data/seed_data.json` for crops, mandis, inputs, schemes, villages, users, advisories, queries, trends, and other runtime records.
+- Testing: Pytest and FastAPI TestClient.
 
-**Kisan Credit** bridges this last-mile gap by creating a connected, localized agricultural decision-support ecosystem that brings AEO-level knowledge directly into the hands of farmers via a multilingual web application, CSC village centers, and an integrated AEO Command Portal.
+## 3. Data and external services
 
----
+- `data/seed_data.json` contains 10 crops, 6 mandis, 8 input items, 8 government schemes, 4 disease presets, 6 villages in 6 states, 3 demo farmers, 3 AEOs, and 1 admin.
+- Weather forecasts are requested from Open-Meteo without an API key. If the request fails, the weather endpoint returns fallback weather values.
+- Mandi prices use the data.gov.in AGMARKNET API when `DATAGOV_API_KEY` and `MANDI_RESOURCE_ID` are configured. Otherwise the application uses seeded mandi data.
+- The AI advisor uses Google Gemini when `GEMINI_API_KEY` is configured. Otherwise it uses the built-in rule-based advisor.
+- Satellite NDVI values are simulated in the backend and are not derived from satellite imagery.
+- Crop health scanning uses predefined demo presets and does not analyze uploaded images.
 
-## 2. System Architecture
+## 4. Project structure
 
-```mermaid
-graph TD
-    Client["Multilingual Responsive Web App<br/>(Tailwind CSS + Chart.js + Web Speech API)"]
-
-    subgraph Backend_FastAPI ["FastAPI Backend (Python 3.14)"]
-        Router["REST API Routers<br/>(Auth, Farmers, Recommendations, Simulator, Markets, Inputs, Health, Schemes, Advisor, AEO, Admin)"]
-
-        subgraph Core_Engines ["Decision Support Engines"]
-            RecEngine["Explainable Crop Recommender<br/>(Soil, Water, Season, MSP, Market Margin, Risk)"]
-            SimEngine["Farm Decision Simulator<br/>(Parametric Sensitivity & Dynamic Recalculation)"]
-            MarketEngine["Distance-Decay Market Arbitrage<br/>(Net Realization: Spot Price - Road Freight)"]
-            HealthEngine["Crop Risk & Demo Pathology Vision Scanner<br/>(Risk Scoring & Biological/Chemical Remedies)"]
-            AdvisorEngine["Kisan AI Advisor<br/>(Context-Aware Agro Guidance + Speech Support)"]
-        end
-
-        DB["In-Memory & Seeded SQLite Repository<br/>(Realistic Indian Agricultural Records)"]
-    end
-
-    Client <--> Router
-    Router <--> Core_Engines
-    Router <--> DB
-    Core_Engines <--> DB
+```text
+app/
+  config.py
+  database.py
+  main.py
+  engines/
+  models/
+  routers/
+  static/
+  templates/
+data/
+  seed_data.json
+tests/
+  test_api.py
 ```
 
----
+## 5. Environment configuration
 
-## 3. Key Features
+The application requires a `.env` file. A template is provided as `.env.example`.
 
-### 1. Progressive Farmer Onboarding
-- Minimal, clean 3-step onboarding wizard collecting:
-  - Personal info (Name, Mobile, Preferred Language, State, Village, District)
-  - Land & Soil characteristics (Acreage, Soil type [Red Sandy Loam, Black Cotton, etc.], Soil pH, Irrigation system, Water source)
-  - Farming history (Current & previous crops, target season, capital capacity, major challenges)
-- Instant generation of customized recommendations upon completion.
+Required variables:
 
-### 2. Explainable AI Crop Recommendation Engine
-- Multi-criteria ranking across 10+ crops (Paddy, Cotton, Red Gram, Maize, Groundnut, Soybean, Chilli, Tomato, Wheat, Bengal Gram).
-- Outputs: Suitability Score (%), Estimated Investment (₹), Expected Yield (quintals), Expected Revenue (₹), Expected Net Profit (₹), ROI %, Water footprint (mm), Sowing & Selling calendar.
-- **Explainability ("Why this crop?")**:
-  - Explicit positive factors (e.g. *"✓ Suitable soil: Red Sandy Loam (pH 6.8)"*, *"✓ High market premium: Mandi price ₹7,850/q exceeds statutory MSP ₹7,521/q"*).
-  - Explicit risk caveats (e.g. *"⚠ Pest risk: Pink bollworm vulnerability during flowering"*).
-  - AEO Field Validation Seal (*"Verified by AEO K. Surekha"*).
+```text
+SUPABASE_URL
+SUPABASE_ANON_KEY
+DATABASE_URL
+GEMINI_API_KEY
+DATAGOV_API_KEY
+MANDI_RESOURCE_ID
+SECRET_KEY
+```
 
-### 3. Farm Decision Simulator (Crop A vs Crop B vs Crop C)
-- Side-by-side comparative table and Chart.js bar chart.
-- Dynamic assumption sliders:
-  - Land Area (0.5 to 15.0 acres)
-  - Market Price variation (-30% to +40%)
-  - Yield variation (-30% to +30%)
-  - Input cost variation (-20% to +30%)
-- Live recalculation of Net Profit, Return on Investment, and water conservation takeaways.
+Optional variables with defaults:
 
-### 4. Market Intelligence ("Where Should I Sell?")
-- Evaluates nearby APMC Mandis (e.g., Warangal Enumamula, Suryapet, Khammam, Guntur Mirchi Yard, Solapur).
-- Distance-decay freight arbitrage:
-  $$\text{Net Realization} = \text{Mandi Spot Price} - (\text{Distance in km} \times \text{Road Freight per quintal})$$
-- Explicitly recommends the highest net-profit destination with comparative reasoning.
-- Interactive 6-month historical price trend curve plotted against the government MSP floor.
+```text
+ENVIRONMENT=development
+PORT=8000
+```
 
-### 5. Input Intelligence & Local Inventory
-- Real-time stock status (In Stock / Low Stock / Shortage Alert) for Seeds, Fertilizers, Bio-Pesticides, and Drip kits.
-- Nearest supplier name, distance, unit price, and recommended dosage.
-- Critical local shortage alerts (e.g., *"Neem coated urea shortage at Geesugonda PACS; AEO advises foliar Nano Urea"*).
+Copy the template and fill in real values:
 
-### 6. Crop Health & Demo Vision Scanner
-- Farm Risk Index (0-100) with sub-risk meters (Pest, Water Stress, Weather).
-- Demo Plant Pathology Vision Diagnostic:
-  - Test presets: Rice Blast (*Magnaporthe oryzae*), Cotton Pink Bollworm & Leaf Curl, Tomato Early Blight (*Alternaria solani*), Healthy Wheat.
-  - Generates symptoms, confidence %, organic/biological remedies, chemical interventions, and direct button to forward cases to the local AEO desk.
+```bash
+cp .env.example .env
+```
 
-### 7. Government Schemes Directory
-- Indexed Central and State schemes (PM-KISAN, PMFBY Crop Insurance, PMKSY Micro-Irrigation, SMAM Mechanization, Soil Health Card, Rythu Bharosa / Bandhu, Kisan Credit Card KCC, PKVY Organic).
-- Filter by category (Financial, Insurance, Irrigation, Equipment, Soil, Welfare).
-- Modal with eligibility, direct benefits, required documents, and CSC application procedure.
+On Windows PowerShell:
 
-### 8. Kisan AI Advisor (Voice + Text Chat)
-- Grounded in the active farmer's soil, land size, and village data.
-- Voice-enabled via Web Speech API (Microphone speech-to-text input in English, Hindi, and Telugu).
-- Read-aloud speech synthesizer for accessibility.
-- Quick question chips for first-time rural users.
-- Official agricultural extension disclaimer.
+```powershell
+Copy-Item .env.example .env
+```
 
-### 9. Agricultural Extension Officer (AEO) Portal
-- Village Command Center (assigned villages, active farmers count, crop distribution, water stress alerts).
-- **Recommendation Review Pipeline**: AEOs inspect pending recommendations and click **Approve**, **Modify**, or **Reject** with custom agronomic field notes.
-- **Broadcast Advisory Composer**: Publish emergency localized weather and crop advisories.
-- **Farmer Query Desk**: Review and resolve incoming farmer pest queries.
-
-### 10. Admin Console & Macro Analytics
-- Platform oversight (total farmers, AEOs, villages, cultivated acres, monitored mandis, schemes).
-- Village-level agricultural registry and historical seasonal trends.
-- Real-time mandi spot price simulator tool.
-
-### 11. Multilingual Support
-- Built-in instant switching between **English**, **Hindi (हिंदी)**, and **Telugu (తెలుగు)** across all views and navigation.
-
----
-
-## 4. Tech Stack
-
-- **Backend**: Python 3.14, FastAPI, Pydantic v2, Uvicorn, Jinja2, Requests, Starlette
-- **Data Persistence**: In-Memory & Seeded SQLite Repository (`data/seed_data.json`)
-- **Frontend**: HTML5, Tailwind CSS, Chart.js, Lucide Icons, Web Speech API (Speech Recognition & Speech Synthesis)
-- **Testing**: Pytest, HTTPX
-
----
-
-## 5. Demo Roles & Quick Access Credentials
-
-No password barriers required during the hackathon. Use the **Quick Role Switcher** in the top navigation bar to test all perspectives:
-
-| Role | Name / Title | Area / Jurisdiction | Features Demonstrated |
-|---|---|---|---|
-| **Farmer 1** | Ramesh Patel | Geesugonda, Warangal Rural (TS) | 3.5 ac, Red Sandy Loam, Borewell with Drip, Cotton |
-| **Farmer 2** | Venkat Rao | Tenali Rural, Guntur (AP) | 5.0 ac, Alluvial, Canal Irrigated, Chilli |
-| **Farmer 3** | Ananya Patil | Barshi Rural, Solapur (MH) | 2.5 ac, Medium Black, Rainfed, Bengal Gram |
-| **AEO** | Officer K. Surekha | Warangal Rural Circle | Recommendation Review Queue, Broadcast Advisories, Query Desk |
-| **Admin** | Super Admin | National Directorate | Macro Analytics, Village Registry, Live Spot Price Update |
-
----
-
-## 6. Setup & Execution Instructions
+## 6. Setup and execution
 
 ### Prerequisites
-- Python 3.10+ (Tested on Python 3.14)
-- Pip
 
-### Installation
+- Python 3.10 or newer. The repository was tested with Python 3.14.
+- pip
+
+### Install dependencies
+
 ```bash
-# Clone or navigate to the repository
-cd kisan_credit
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-### Running the Application
+### Run the application
+
 ```bash
-# Start the FastAPI web application
 python run.py
 ```
-Open your browser and navigate to:
-**`http://127.0.0.1:8000`**
 
-### Running Automated Verification Tests
+Then open:
+
+```text
+http://127.0.0.1:8000
+```
+
+`run.py` reads `HOST` (default `127.0.0.1`) and `PORT` (default `8000`) from the environment and enables Uvicorn reload for development.
+
+### Run with Docker
+
+```bash
+docker compose up --build
+```
+
+The container serves the application on port `8000`.
+
+### Run tests
+
 ```bash
 pytest tests/test_api.py -v
 ```
 
----
+## 7. API overview
 
-## 7. Future Enhancements
+Base URL: `http://127.0.0.1:8000`
 
-1. **Satellite Multispectral Integration**: Incorporate Sentinel-2 NDVI vegetative index feeds for field-level moisture and chlorophyll estimation.
-2. **e-NAM Mandi Integration**: Connect directly with Government of India e-NAM API endpoints for automated live auction updates.
-3. **WhatsApp & IVR Voice Bot**: Deploy the Kisan AI Advisor over WhatsApp Business API and automated IVR phone lines for feature-phone rural farmers.
-4. **FPO Aggregation Layer**: Enable Farmer Producer Organizations to pool smallholder output for bulk freight negotiation.
+| Area | Endpoints |
+|---|---|
+| Health | `GET /health` |
+| Auth | `GET /api/auth/roles` |
+| Farmers | `GET /api/farmers`, `GET /api/farmers/{farmer_id}`, `POST /api/farmers`, `PUT /api/farmers/{farmer_id}` |
+| Recommendations | `GET /api/recommendations/meta/weights`, `GET /api/recommendations/{farmer_id}`, `POST /api/recommendations/evaluate` |
+| Simulation | `POST /api/simulation/simulate` |
+| Markets | `GET /api/markets/live-prices`, `GET /api/markets/arbitrage` |
+| Inputs | `GET /api/inputs` |
+| Crop health | `GET /api/crop-health/risk/{farmer_id}`, `GET /api/crop-health/presets`, `POST /api/crop-health/scan` |
+| Schemes | `GET /api/schemes`, `GET /api/schemes-eligibility/check/{farmer_id}` |
+| Advisor | `POST /api/advisor/chat` |
+| AEO | `GET /api/aeo/{aeo_id}/dashboard`, `GET /api/aeo/{aeo_id}/recommendations-queue`, `POST /api/aeo/review`, `POST /api/aeo/advisories`, `GET /api/aeo/advisories`, `POST /api/aeo/resolve-query` |
+| Admin | `GET /api/admin/metrics`, `GET /api/admin/villages`, `POST /api/admin/market-price-update` |
+| Weather | `GET /api/weather/current/{farmer_id}` |
+| Lifecycle | `GET /api/lifecycle/calendar/{farmer_id}`, `GET /api/lifecycle/tracker/{farmer_id}`, `POST /api/lifecycle/harvest`, `GET /api/lifecycle/harvest/{farmer_id}` |
+| Sales and analytics | `POST /api/sales/record`, `GET /api/sales/history/{farmer_id}`, `GET /api/analytics/overview/{farmer_id}`, `GET /api/analytics/buyers` |
+| Satellite | `GET /api/satellite/ndvi/{farmer_id}` |
+
+Interactive API documentation is available at `/docs`.
+
+## 8. Demo profiles
+
+Authentication is not implemented. The frontend includes a role selector for reviewing workflows. Seeded sample records include:
+
+| Role | Identifier | Area |
+|---|---|---|
+| Farmer | FARMER-001 | Geesugonda, Warangal Rural, Telangana |
+| Farmer | FARMER-002 | Tenali Rural, Guntur, Andhra Pradesh |
+| Farmer | FARMER-003 | Barshi Rural, Solapur, Maharashtra |
+| AEO | AEO-001 | Warangal Rural circle |
+| AEO | AEO-002 | Guntur circle |
+| AEO | AEO-003 | Solapur circle |
+| Admin | ADMIN-001 | Platform administration |
+
+## 9. Persistence and runtime behavior
+
+- Farmer records are stored in PostgreSQL and persist across restarts when `DATABASE_URL` is configured.
+- Demo farmers are seeded into the database automatically when the farmers table is empty.
+- Crops, mandis, inputs, schemes, villages, users, advisories, reviews, farmer queries, sales records, buyers, harvest records, and trends are held in memory and are reset when the process restarts.
+- Recommendation reviews, AEO advisories, farmer queries, sales, and harvest records are not persisted to PostgreSQL in the current implementation.
+
+## 10. Limitations
+
+- No user authentication or authorization is implemented.
+- Satellite NDVI data is simulated.
+- Crop health scanning does not perform image analysis.
+- Weather and mandi integrations depend on network access and optional API keys.
+- The frontend uses Tailwind CSS from a CDN.
+- The application is a decision-support tool and does not provide guaranteed agronomic or financial outcomes.

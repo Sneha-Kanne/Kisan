@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for Kisan Credit Application
+# Multi-stage Dockerfile for the Kisan agricultural decision-support app
 FROM python:3.11-slim as base
 
 ENV PYTHONUNBUFFERED=1 \

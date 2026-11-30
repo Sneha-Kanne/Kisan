@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException
+from sqlalchemy.exc import IntegrityError
 from typing import List, Optional
 from app.database import db
 from app.models.schemas import FarmerCreate, FarmerResponse
@@ -21,7 +22,13 @@ def get_farmer_profile(farmer_id: str):
 @router.post("", response_model=FarmerResponse)
 def onboard_farmer(payload: FarmerCreate):
     """Register and onboard a new farmer with progressive form data."""
-    new_farmer = db.create_farmer(payload.model_dump())
+    try:
+        new_farmer = db.create_farmer(payload.model_dump())
+    except IntegrityError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail="A farmer with this mobile number is already registered.",
+        ) from exc
     return new_farmer
 
 @router.put("/{farmer_id}", response_model=FarmerResponse)

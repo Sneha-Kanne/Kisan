@@ -1,15 +1,66 @@
 // Main Application Controller & Views Renderer
+if (typeof UI_TRANSLATIONS !== 'undefined') {
+  const chooserTranslations = {
+    Hindi: {
+      "Overview": "अवलोकन",
+      "Planning": "योजना",
+      "Market & Inputs": "बाज़ार एवं कृषि सामग्री",
+      "Protection": "सुरक्षा",
+      "Records": "रिकॉर्ड",
+      "Support": "सहायता",
+      "Choose your workspace": "अपना वर्कस्पेस चुनें",
+      "Select the portal you want to use. You can switch workspaces any time.": "जिस पोर्टल का उपयोग करना है उसे चुनें। आप कभी भी वर्कस्पेस बदल सकते हैं।",
+      "Farmer": "किसान",
+      "Recommendations, simulator, markets, inputs, health, schemes, advisor, and farm records.": "सिफारिशें, सिमुलेटर, बाज़ार, कृषि सामग्री, स्वास्थ्य, योजनाएँ, सलाहकार और खेत के रिकॉर्ड।",
+      "AEO": "कृषि अधिकारी",
+      "Village dashboard, recommendation reviews, advisories, and farmer queries.": "गाँव डैशबोर्ड, सिफारिश समीक्षा, सलाह और किसान प्रश्न।",
+      "Admin": "प्रशासक",
+      "Platform metrics, village registry, and market price updates.": "प्लेटफ़ॉर्म मेट्रिक्स, गाँव रजिस्ट्री और बाज़ार भाव अपडेट।",
+      "Workspace": "वर्कस्पेस",
+      "✓ Verified by AEO K. Surekha": "✓ कृषि अधिकारी के. सुरेखा द्वारा सत्यापित",
+      "⏳ Ready for AEO Review": "⏳ कृषि अधिकारी समीक्षा के लिए तैयार",
+      "Switch workspace": "वर्कस्पेस बदलें"
+    },
+    Telugu: {
+      "Overview": "అవలోకనం",
+      "Planning": "ప్రణాళిక",
+      "Market & Inputs": "మార్కెట్ మరియు ఇన్‌పుట్లు",
+      "Protection": "రక్షణ",
+      "Records": "రికార్డులు",
+      "Support": "సహాయం",
+      "Choose your workspace": "మీ వర్క్‌స్పేస్ ఎంచుకోండి",
+      "Select the portal you want to use. You can switch workspaces any time.": "మీరు ఉపయోగించాలనుకుంటున్న పోర్టల్‌ను ఎంచుకోండి. మీరు ఎప్పుడైనా వర్క్‌స్పేస్ మార్చవచ్చు.",
+      "Farmer": "రైతు",
+      "Recommendations, simulator, markets, inputs, health, schemes, advisor, and farm records.": "సిఫారసులు, సిమ్యులేటర్, మార్కెట్లు, ఇన్‌పుట్లు, ఆరోగ్యం, పథకాలు, సలహాదారు మరియు పొలం రికార్డులు.",
+      "AEO": "వ్యవసాయ విస్తరణ అధికారి",
+      "Village dashboard, recommendation reviews, advisories, and farmer queries.": "గ్రామ డ్యాష్‌బోర్డ్, సిఫారసు సమీక్షలు, సలహాలు మరియు రైతు ప్రశ్నలు.",
+      "Admin": "అడ్మిన్",
+      "Platform metrics, village registry, and market price updates.": "ప్లాట్‌ఫారం మెట్రిక్స్, గ్రామ రిజిస్ట్రీ మరియు మార్కెట్ ధర అప్‌డేట్లు.",
+      "Workspace": "వర్క్‌స్పేస్",
+      "✓ Verified by AEO K. Surekha": "✓ వ్యవసాయ అధికారి కె. సురేఖ చే ధృవీకరించబడింది",
+      "⏳ Ready for AEO Review": "⏳ వ్యవసాయ అధికారి సమీక్ష కోసం సిద్ధం",
+      "Switch workspace": "వర్క్‌స్పేస్ మార్చండి"
+    }
+  };
+  Object.keys(chooserTranslations).forEach(lang => {
+    Object.assign(UI_TRANSLATIONS[lang], chooserTranslations[lang]);
+  });
+}
 let simChartInstance = null;
 let marketChartInstance = null;
 let aeoCropsChartInstance = null;
+let satelliteChartInstance = null;
 
 const App = {
   async init() {
-    console.log("Initializing Kisan Credit Application...");
+    console.log("Initializing Kisan Application...");
+    observeTranslations();
+    App.applyChartTheme();
     
     // Subscribe to state changes
     window.appState.subscribe(async (event, data) => {
       console.log("App state event:", event, data);
+      if (event === 'THEME_CHANGED' || event === 'LANGUAGE_CHANGED') App.applyChartTheme();
       await App.renderCurrentView();
     });
 
@@ -17,22 +68,58 @@ const App = {
     await App.renderCurrentView();
   },
 
+  applyChartTheme() {
+    if (typeof Chart === 'undefined') return;
+    const dark = window.appState.theme === 'dark';
+    const locale = window.appState.currentLanguage === 'Hindi' ? 'hi-IN' :
+      window.appState.currentLanguage === 'Telugu' ? 'te-IN' : 'en-IN';
+    Chart.defaults.locale = locale;
+    Chart.defaults.color = dark ? '#cbd5e1' : '#475569';
+    Chart.defaults.borderColor = dark ? '#33463e' : '#e2e8f0';
+  },
+
+  chartColor(variable) {
+    return getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+  },
+
   async renderCurrentView() {
     const state = window.appState;
     const appContainer = document.getElementById('app');
     if (!appContainer) return;
 
-    // 1. Always Render Navbar at the top
+    // Fast path: reuse rendered view when nothing relevant changed.
+    const cacheKey = state.sectionChosen
+      ? `${state.currentRole}:${state.activeTab}:${state.currentFarmerId}:${state.currentAeoId}:${state.currentLanguage}:${state.theme}`
+      : `portal:${state.currentLanguage}:${state.theme}`;
+    state.viewCache = state.viewCache || {};
+    if (state.viewCache[cacheKey]) {
+      appContainer.innerHTML = state.viewCache[cacheKey];
+      App.afterRender();
+      return;
+    }
+
+    // 1. Portal chooser (before entering any section)
+    if (!state.sectionChosen) {
+      let html = UI.renderNavbar();
+      html += UI.renderPortalChooser();
+      appContainer.innerHTML = html;
+      translateTree(appContainer);
+      state.viewCache[cacheKey] = appContainer.innerHTML;
+      App.afterRender();
+      return;
+    }
+
+    // 2. Always Render Navbar at the top
     let html = UI.renderNavbar();
 
-    // 2. Render Subnav if in Farmer role
+    // 3. Render Subnav if in Farmer role
     if (state.currentRole === 'FARMER' && state.activeTab !== 'home') {
       html += UI.renderFarmerSubnav();
     }
 
-    html += `<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">`;
+      html += `<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">`;
 
-    // 3. Render View based on role and tab
+    // 4. Render View based on role and tab
     if (state.activeTab === 'home') {
       html += UI.renderLandingPage();
     } else if (state.currentRole === 'FARMER') {
@@ -49,6 +136,10 @@ const App = {
         html += await App.renderSimulatorView();
       } else if (state.activeTab === 'markets') {
         html += await App.renderMarketsView();
+      } else if (state.activeTab === 'financials') {
+        html += await App.renderFinancialsView();
+      } else if (state.activeTab === 'eligibility') {
+        html += await App.renderEligibilityView();
       } else if (state.activeTab === 'inputs') {
         html += await App.renderInputsView();
       } else if (state.activeTab === 'health') {
@@ -59,6 +150,14 @@ const App = {
         html += await App.renderAdvisorView();
       } else if (state.activeTab === 'onboard') {
         html += App.renderOnboardingView();
+      } else if (state.activeTab === 'calendar') {
+        html += await App.renderCalendarView();
+      } else if (state.activeTab === 'lifecycle') {
+        html += await App.renderLifecycleView();
+      } else if (state.activeTab === 'harvest') {
+        html += await App.renderHarvestView();
+      } else if (state.activeTab === 'satellite') {
+        html += await App.renderSatelliteView();
       }
     } else if (state.currentRole === 'AEO') {
       html += await App.renderAeoPortalView();
@@ -68,26 +167,9 @@ const App = {
 
     html += `</main>`;
 
-    // 4. Standard Footer
-    html += `
-      <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-12 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <span class="text-white font-bold text-sm tracking-wide">Kisan Credit</span>
-            <p class="text-slate-400 mt-1">${t('tagline')}</p>
-            <p class="text-slate-500 mt-0.5">Empowering Indian Agriculture through Localized Decision Intelligence.</p>
-          </div>
-          <div class="text-right">
-            <span class="bg-emerald-950 text-emerald-400 px-3 py-1 rounded-full border border-emerald-800 text-[11px] font-semibold">
-              Hackathon Demonstration Edition
-            </span>
-            <p class="text-slate-500 mt-1">Role-based Access: Farmer | AEO | Admin</p>
-          </div>
-        </div>
-      </footer>
-    `;
-
     appContainer.innerHTML = html;
+    translateTree(appContainer);
+    state.viewCache[cacheKey] = appContainer.innerHTML;
 
     // Post-render lifecycle hooks (e.g. initialize charts, bind voice input)
     App.afterRender();
@@ -99,6 +181,8 @@ const App = {
       App.initSimulatorChart();
     } else if (state.currentRole === 'FARMER' && state.activeTab === 'markets') {
       App.initMarketPriceChart();
+    } else if (state.currentRole === 'FARMER' && state.activeTab === 'satellite') {
+      App.initNdviChart(state.satelliteData);
     } else if (state.currentRole === 'AEO') {
       App.initAeoCropChart();
     }
@@ -144,7 +228,7 @@ const App = {
         </div>
 
         <!-- Interactive Farm Parameter Sensitivity Bar -->
-        <div class="bg-gradient-to-r from-emerald-50 via-green-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 mb-6 shadow-sm">
+        <div class="theme-surface-gradient bg-gradient-to-r from-emerald-50 via-green-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 mb-6 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
             <div class="flex items-center space-x-2">
               <span class="text-xl">⚙️</span>
@@ -447,8 +531,6 @@ const App = {
       console.error("Failed to re-evaluate recommendations:", e);
     }
   },
-    `;
-  },
 
   // ==========================================
   // 2. FARM DECISION SIMULATOR
@@ -649,7 +731,7 @@ const App = {
 
     if (simChartInstance) simChartInstance.destroy();
 
-    const labels = outcomes.map(o => o.crop_name);
+    const labels = outcomes.map(o => translateText(o.crop_name));
     const netProfits = outcomes.map(o => o.net_profit_inr);
     const investments = outcomes.map(o => o.investment_inr);
 
@@ -659,13 +741,13 @@ const App = {
         labels: labels,
         datasets: [
           {
-            label: 'Net Profit (₹)',
+            label: translateText('Net Profit (₹)'),
             data: netProfits,
-            backgroundColor: '#15803d',
+            backgroundColor: App.chartColor('--chart-green'),
             borderRadius: 6
           },
           {
-            label: 'Upfront Investment (₹)',
+            label: translateText('Upfront Investment (₹)'),
             data: investments,
             backgroundColor: '#94a3b8',
             borderRadius: 6
@@ -689,7 +771,7 @@ const App = {
 
   updateSimulatorChart(outcomes) {
     if (!simChartInstance) return;
-    simChartInstance.data.labels = outcomes.map(o => o.crop_name);
+    simChartInstance.data.labels = outcomes.map(o => translateText(o.crop_name));
     simChartInstance.data.datasets[0].data = outcomes.map(o => o.net_profit_inr);
     simChartInstance.data.datasets[1].data = outcomes.map(o => o.investment_inr);
     simChartInstance.update();
@@ -848,7 +930,7 @@ const App = {
     if (marketChartInstance) marketChartInstance.destroy();
 
     const history = data.best_market.price_history_6m || [7400, 7550, 7680, 7800, 7920, 7850];
-    const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'];
+    const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'].map(month => translateText(month));
     const msp = data.best_market.msp_per_q || 7521;
     const mspLine = new Array(months.length).fill(msp);
 
@@ -858,16 +940,16 @@ const App = {
         labels: months,
         datasets: [
           {
-            label: `${data.commodity} Spot Price (₹/q)`,
+            label: translateText(`${data.commodity} Spot Price (₹/q)`),
             data: history,
-            borderColor: '#15803d',
-            backgroundColor: 'rgba(21, 128, 61, 0.1)',
+            borderColor: App.chartColor('--chart-green'),
+            backgroundColor: App.chartColor('--chart-green-fill'),
             fill: true,
             tension: 0.3,
             borderWidth: 2.5
           },
           {
-            label: `Govt MSP (₹${msp})`,
+            label: translateText(`Govt MSP (₹${msp})`),
             data: mspLine,
             borderColor: '#dc2626',
             borderDash: [5, 5],
@@ -910,7 +992,7 @@ const App = {
               <span>${t('nav_inputs')}</span>
             </h3>
             <p class="text-xs text-slate-500">
-              Track real-time seed, fertilizer, and bio-pesticide stock availability at nearby cooperative and private dealers.
+              View reported seed, fertilizer, and bio-pesticide availability at nearby cooperative and private dealers.
             </p>
           </div>
 
@@ -986,7 +1068,7 @@ const App = {
                 </div>
               </div>
 
-              <button onclick="alert('Contacting ${item.supplier_name} at Geesugonda Kendra. Stock reserved for your survey number!')" class="w-full bg-slate-100 hover:bg-emerald-700 hover:text-white text-slate-800 font-bold py-2 rounded-xl text-xs transition">
+              <button onclick="localizedAlert('Contacting ${item.supplier_name} at Geesugonda Kendra. Stock reserved for your survey number!')" class="w-full bg-slate-100 hover:bg-emerald-700 hover:text-white text-slate-800 font-bold py-2 rounded-xl text-xs transition">
                 📞 Inquire / Reserve Stock
               </button>
             </div>
@@ -1002,7 +1084,7 @@ const App = {
   },
 
   // ==========================================
-  // 5. CROP HEALTH & DEMO VISION SCANNER
+  // 5. CROP HEALTH & REFERENCE GUIDANCE
   // ==========================================
   async renderHealthView() {
     const state = window.appState;
@@ -1018,7 +1100,7 @@ const App = {
             <span>${t('nav_health')}</span>
           </h3>
           <p class="text-xs text-slate-500">
-            Automated multi-risk scoring coupled with an interactive AI Crop Pathology Diagnostic demonstration.
+            Review farm risk indicators and reference-based crop condition guidance. Confirm suspected issues with an agricultural specialist.
           </p>
         </div>
 
@@ -1061,24 +1143,24 @@ const App = {
           </div>
         </div>
 
-        <!-- AI Crop Pathology Vision Diagnostic Demo -->
+        <!-- Crop Condition Reference -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-8">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 border-b border-slate-100 pb-3">
             <div>
               <h4 class="font-black text-slate-900 text-base flex items-center space-x-2">
-                <span>📸</span>
-                <span>AI Crop Disease Vision Scanner (Interactive Demo)</span>
+                <span>🌿</span>
+                <span>Crop Condition Reference</span>
               </h4>
-              <p class="text-xs text-slate-500">Upload a leaf photograph or select a pre-recorded case study to generate pathology advice.</p>
+              <p class="text-xs text-slate-500">Select a reference case to review common symptoms and recommended next steps. Image analysis is not available.</p>
             </div>
-            <span class="bg-purple-100 text-purple-900 text-xs font-bold px-3 py-1 rounded-full">
-              Demo Vision Mock
+            <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1 rounded-full">
+              Reference Guidance
             </span>
           </div>
 
           <!-- Preset Case Study Selector -->
           <div class="mb-4">
-            <label class="text-xs font-bold text-slate-700 block mb-2">Select a Sample Crop Case Study to Diagnose:</label>
+            <label class="text-xs font-bold text-slate-700 block mb-2">Select a crop condition:</label>
             <div class="flex flex-wrap gap-2">
               <button onclick="App.runScanPreset('DIS-001')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">
                 🌾 Rice Blast (Magnaporthe)
@@ -1100,7 +1182,7 @@ const App = {
             <!-- Filled dynamically by runScanPreset() -->
             <div class="p-8 text-center bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 text-slate-400 text-xs">
               <span class="text-4xl block mb-2">📷</span>
-              Click any of the sample crop cases above or upload a crop photo to generate instant AI pathology diagnosis.
+              Select a crop condition above to view reference symptoms and guidance.
             </div>
           </div>
         </div>
@@ -1115,30 +1197,26 @@ const App = {
     scanContainer.innerHTML = `
       <div class="p-6 text-center text-xs text-emerald-800 bg-emerald-50 rounded-2xl">
         <span class="animate-spin inline-block text-2xl mb-2">⏳</span>
-        <p class="font-bold">Analyzing leaf pathology patterns with AgroVision model...</p>
+        <p class="font-bold">Loading crop condition reference...</p>
       </div>
     `;
 
     const result = await API.scanCropHealth({ preset_id: presetId });
 
     scanContainer.innerHTML = `
-      <div class="bg-gradient-to-br from-emerald-50/60 to-slate-50 rounded-2xl p-5 border border-emerald-200">
+      <div class="theme-surface-gradient bg-gradient-to-br from-emerald-50/60 to-slate-50 rounded-2xl p-5 border border-emerald-200">
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-emerald-200/60 pb-4 mb-4">
           <div>
             <span class="bg-emerald-700 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full uppercase">
-              Diagnosed Condition
+              Reference Condition
             </span>
             <h3 class="text-xl font-black text-slate-900 mt-1">${result.condition}</h3>
             <p class="text-xs text-slate-600 mt-0.5">Crop: <b>${result.crop_name}</b> | Severity: <b class="text-red-700">${result.severity}</b></p>
           </div>
-          <div class="text-right">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block">AI Confidence</span>
-            <span class="text-2xl font-black text-emerald-700">${result.confidence_score}%</span>
-          </div>
         </div>
 
         <div class="mb-4">
-          <span class="text-xs font-bold text-slate-800 uppercase block mb-1">Symptoms Identified:</span>
+          <span class="text-xs font-bold text-slate-800 uppercase block mb-1">Common symptoms:</span>
           <p class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200 leading-relaxed">
             ${result.symptoms}
           </p>
@@ -1176,11 +1254,8 @@ const App = {
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200 text-xs">
-          <span class="text-slate-500 italic text-[11px]">${result.disclaimer}</span>
-          <button onclick="alert('Case forwarded to AEO K. Surekha for official field validation.')" class="whitespace-nowrap bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-lg transition shadow-sm">
-            Forward to AEO Desk →
-          </button>
+        <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs">
+          <span class="text-slate-600 text-[11px]">${result.disclaimer}</span>
         </div>
       </div>
     `;
@@ -1208,7 +1283,6 @@ const App = {
               Verified Central and State agricultural assistance programs, financial support, and equipment subsidies.
             </p>
           </div>
-
           <!-- Categories -->
           <div class="flex flex-wrap gap-2">
             ${data.available_categories.map(cat => `
@@ -1277,6 +1351,178 @@ const App = {
     await App.renderCurrentView();
   },
 
+  async renderFinancialsView() {
+    const state = window.appState;
+    const commodity = state.selectedSaleCommodity || 'Cotton';
+    const [overview, history, buyers] = await Promise.all([
+      API.getFinancialOverview(state.currentFarmerId),
+      API.getSalesHistory(state.currentFarmerId),
+      API.getBuyers(commodity)
+    ]);
+    const buyer = buyers[0];
+
+    return `
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-xl font-black text-slate-900">💰 Financials, Sales & Buyers</h3>
+          <p class="text-xs text-slate-500 mt-1">Track recorded sales, pending payments, and available buyers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <p class="text-xs font-bold uppercase text-slate-500">Total Revenue</p>
+            <p class="text-2xl font-black text-emerald-700 mt-2">₹${Number(overview.total_revenue_inr || 0).toLocaleString('en-IN')}</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <p class="text-xs font-bold uppercase text-slate-500">Pending Payments</p>
+            <p class="text-2xl font-black text-amber-700 mt-2">₹${Number(overview.pending_payments_inr || 0).toLocaleString('en-IN')}</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <p class="text-xs font-bold uppercase text-slate-500">Sales Recorded</p>
+            <p class="text-2xl font-black text-slate-900 mt-2">${overview.total_sales_count || 0}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h4 class="text-sm font-black text-slate-900 mb-4">Record a Sale</h4>
+            <form onsubmit="App.submitSale(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="text-xs font-semibold text-slate-600">Commodity
+                <select name="commodity" onchange="App.onSaleCommodityChange(this.value)" class="mt-1 w-full p-2.5 border border-slate-200 rounded-lg">
+                  ${['Cotton', 'Chilli'].map(name => `<option value="${name}" ${name === commodity ? 'selected' : ''}>${name}</option>`).join('')}
+                </select>
+              </label>
+              <label class="text-xs font-semibold text-slate-600">Buyer
+                <select name="buyer_name" required class="mt-1 w-full p-2.5 border border-slate-200 rounded-lg">
+                  ${buyers.map(item => `<option value="${item.name}">${item.name} — ₹${Number(item.price_per_q).toLocaleString('en-IN')}/q</option>`).join('')}
+                  ${buyers.length ? '' : '<option value="" disabled selected>No buyers available</option>'}
+                </select>
+              </label>
+              <label class="text-xs font-semibold text-slate-600">Quantity (quintals)
+                <input name="quantity_quintals" type="number" min="0.1" step="0.1" required class="mt-1 w-full p-2.5 border border-slate-200 rounded-lg" placeholder="e.g. 10">
+              </label>
+              <label class="text-xs font-semibold text-slate-600">Price per quintal (₹)
+                <input name="price_per_quintal" type="number" min="0.01" step="0.01" value="${buyer ? buyer.price_per_q : ''}" required class="mt-1 w-full p-2.5 border border-slate-200 rounded-lg">
+              </label>
+              <label class="text-xs font-semibold text-slate-600">Payment status
+                <select name="payment_status" class="mt-1 w-full p-2.5 border border-slate-200 rounded-lg">
+                  <option>Pending</option>
+                  <option>Paid</option>
+                </select>
+              </label>
+              <button type="submit" ${buyers.length ? '' : 'disabled'} class="self-end bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 text-white font-bold py-2.5 rounded-lg transition">Save Sale</button>
+            </form>
+          </section>
+
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h4 class="text-sm font-black text-slate-900 mb-4">Available Buyers · ${commodity}</h4>
+            ${buyers.length ? `
+              <div class="space-y-3">
+                ${buyers.map(item => `
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-slate-900">${item.name}</div>
+                    <div class="text-xs text-slate-500 mt-1">${item.location} · Minimum ${item.min_qty_quintals} q</div>
+                    <div class="text-sm font-black text-emerald-700 mt-2">₹${Number(item.price_per_q).toLocaleString('en-IN')} / q</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<p class="text-sm text-slate-500">No buyers currently listed for this commodity.</p>'}
+          </section>
+        </div>
+
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h4 class="text-sm font-black text-slate-900 mb-4">Sales History</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-700 font-bold">
+                <tr><th class="p-3">Date</th><th class="p-3">Crop</th><th class="p-3">Buyer</th><th class="p-3">Quantity</th><th class="p-3">Total</th><th class="p-3">Payment</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${history.length ? history.map(sale => `
+                  <tr>
+                    <td class="p-3">${sale.recorded_at ? sale.recorded_at.split('T')[0] : '—'}</td>
+                    <td class="p-3 font-semibold">${sale.crop_name}</td>
+                    <td class="p-3">${sale.buyer_name}</td>
+                    <td class="p-3">${sale.quantity_quintals} q</td>
+                    <td class="p-3 font-bold">₹${Number(sale.total_amount).toLocaleString('en-IN')}</td>
+                    <td class="p-3">${sale.payment_status}</td>
+                  </tr>
+                `).join('') : '<tr><td colspan="6" class="p-4 text-center text-slate-400">No sales recorded yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    `;
+  },
+
+  async renderEligibilityView() {
+    const schemes = await API.checkSchemeEligibility(window.appState.currentFarmerId);
+    if (!Array.isArray(schemes)) {
+      return `
+        <div class="bg-red-50 rounded-2xl border border-red-200 p-5 text-sm text-red-800">
+          ${schemes.error || 'Unable to load scheme eligibility. Please try again.'}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-xl font-black text-slate-900 mb-4 flex items-center space-x-2">
+          <span>📋</span><span>Government Scheme Eligibility Checker</span>
+        </h3>
+        <p class="text-xs text-slate-500 mb-6">Preliminary eligibility assessment based on your farm profile. Always verify with official CSC centers.</p>
+
+        <div class="space-y-4">
+          ${schemes.map(scheme => `
+            <div class="p-4 rounded-xl border ${scheme.eligibility_status === 'Likely Eligible' ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h4 class="font-bold text-slate-900">${scheme.name}</h4>
+                  <p class="text-xs text-slate-600 mt-1">${scheme.purpose}</p>
+                </div>
+                <span class="px-2 py-1 rounded-full text-xs font-bold ${scheme.eligibility_status === 'Likely Eligible' ? 'bg-emerald-200 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                  ${scheme.eligibility_status}
+                </span>
+              </div>
+              ${scheme.rejection_reason ? `<p class="text-xs text-red-600 mt-2 font-medium">Reason: ${scheme.rejection_reason}</p>` : ''}
+              <div class="mt-3 text-xs text-slate-700">
+                <span class="font-bold">Benefits:</span> ${scheme.benefits}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  async onSaleCommodityChange(commodity) {
+    window.appState.selectedSaleCommodity = commodity;
+    await App.renderCurrentView();
+  },
+
+  async submitSale(e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const quantity = Number(formData.get('quantity_quintals'));
+    const price = Number(formData.get('price_per_quintal'));
+    const result = await API.recordSale({
+      farmer_id: window.appState.currentFarmerId,
+      crop_name: formData.get('commodity'),
+      buyer_name: formData.get('buyer_name'),
+      quantity_quintals: quantity,
+      price_per_quintal: price,
+      total_amount: quantity * price,
+      payment_status: formData.get('payment_status')
+    });
+    if (result.error || !result.record) {
+      localizedAlert(result.error || 'Unable to record sale.');
+      return;
+    }
+    localizedAlert('Sale recorded successfully.');
+    await App.renderCurrentView();
+  },
+
   openSchemeModal(schemeId) {
     const scheme = window.appState.schemesData.find(s => s.id === schemeId);
     if (!scheme) return;
@@ -1313,7 +1559,7 @@ const App = {
 
           <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
             <span class="text-[10px] text-slate-400">${scheme.official_source}</span>
-            <button onclick="alert('Connecting to CSC Portal for ${scheme.name} registration with farmer Aadhaar!')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs shadow">
+            <button onclick="localizedAlert('Connecting to CSC Portal for ${scheme.name} registration with farmer Aadhaar!')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs shadow">
               Apply via CSC Kendra
             </button>
           </div>
@@ -1388,7 +1634,7 @@ const App = {
         <div class="flex items-center justify-between px-1 mb-3 text-xs text-slate-600">
           <label class="flex items-center space-x-2 cursor-pointer select-none">
             <input type="checkbox" id="autoReadToggle" checked class="rounded text-emerald-700 focus:ring-emerald-600 accent-emerald-700">
-            <span class="font-semibold">🔊 ${state.currentLanguage === 'Hindi' ? 'जवाब अपने-आप आवाज़ में बोलें (Auto-Speak)' : state.currentLanguage === 'Telugu' ? 'సమాధానం స్వయంచాలకంగా చదవండి (Auto-Speak)' : 'Automatically read answers aloud'}</span>
+            <span class="font-semibold">🔊 ${state.currentLanguage === 'Hindi' ? 'जवाब अपने-आप आवाज़ में बोलें' : state.currentLanguage === 'Telugu' ? 'సమాధానాన్ని స్వయంచాలకంగా చదవండి' : 'Automatically read answers aloud'}</span>
           </label>
           <button onclick="window.speechSynthesis.cancel()" class="text-[11px] text-slate-500 hover:text-red-600 font-bold flex items-center space-x-1">
             <span>⏹️</span>
@@ -1524,7 +1770,7 @@ const App = {
   // Speech Recognition (Web Speech API)
   toggleSpeechRecognition() {
     if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-      alert("Voice input is not supported in this browser. Please use Chrome, Edge, or Safari.");
+      localizedAlert("Voice input is not supported in this browser. Please use Chrome, Edge, or Safari.");
       return;
     }
 
@@ -1569,7 +1815,7 @@ const App = {
   // Multilingual Text to Speech
   speakText(rawText, langPreference) {
     if (!('speechSynthesis' in window)) {
-      alert("Text-to-speech is not supported in this browser.");
+      localizedAlert("Text-to-speech is not supported in this browser.");
       return;
     }
 
@@ -1768,7 +2014,7 @@ const App = {
     };
 
     const newFarmer = await API.onboardFarmer(payload);
-    alert(`Registration successful! Welcome, ${newFarmer.name}. Generated Farmer ID: ${newFarmer.id}`);
+    localizedAlert(`Registration successful! Welcome, ${newFarmer.name}. Generated Farmer ID: ${newFarmer.id}`);
 
     // Update state to view the new farmer
     window.appState.currentFarmerId = newFarmer.id;
@@ -1798,7 +2044,7 @@ const App = {
               </div>
               <div>
                 <span class="bg-emerald-500/30 text-emerald-200 text-xs px-2.5 py-0.5 rounded-full uppercase font-semibold">
-                  Official AEO Portal
+                  Agricultural Extension Officer Portal
                 </span>
                 <h2 class="text-2xl font-black mt-1">${data.aeo_profile.name}</h2>
                 <p class="text-xs text-emerald-200">${data.aeo_profile.jurisdiction} | ${data.aeo_profile.office_location}</p>
@@ -1999,7 +2245,7 @@ const App = {
       reviewed_by: officer
     });
 
-    alert(`Recommendation updated! Official status marked as '${status}'.`);
+    localizedAlert(`Recommendation updated! Official status marked as '${status}'.`);
     App.closeModal();
     await App.renderCurrentView();
   },
@@ -2070,7 +2316,7 @@ const App = {
       severity: 'High'
     });
 
-    alert("Advisory published and pushed to village notification board!");
+    localizedAlert("Advisory published and pushed to village notification board!");
     App.closeModal();
     await App.renderCurrentView();
   },
@@ -2106,7 +2352,7 @@ const App = {
     e.preventDefault();
     const resp = document.getElementById('queryResponseText').value;
     await API.resolveQuery(queryId, resp);
-    alert("Response dispatched to farmer!");
+    localizedAlert("Response dispatched to farmer!");
     App.closeModal();
     await App.renderCurrentView();
   },
@@ -2202,13 +2448,13 @@ const App = {
           </div>
         </div>
 
-        <!-- Master Spot Price Modifier (Demo Live Data Injection) -->
+        <!-- Mandi Spot Price Simulation -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
           <h4 class="text-sm font-black text-slate-900 uppercase tracking-wide mb-2 flex items-center space-x-2">
             <span>⚙️</span>
-            <span>Live APMC Mandi Spot Price Simulation Tool</span>
+            <span>APMC Mandi Price Scenario Tool</span>
           </h4>
-          <p class="text-xs text-slate-500 mb-4">Simulate spot price surges or dips to test real-time distance-decay arbitrage updates.</p>
+          <p class="text-xs text-slate-500 mb-4">Update a mandi price to review its effect on market comparisons.</p>
 
           <form onsubmit="App.submitPriceUpdate(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
             <div>
@@ -2234,7 +2480,7 @@ const App = {
             </div>
             <div class="flex items-end">
               <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold p-2.5 rounded-xl shadow transition">
-                Update Live Price
+                Update Price
               </button>
             </div>
           </form>
@@ -2250,7 +2496,7 @@ const App = {
     const price = parseFloat(document.getElementById('updatePriceInput').value);
 
     await API.updateMarketPrice(mandiId, comm, price);
-    alert(`Live spot price for ${comm} updated to ₹${price}/q! Market arbitrage has been recalculated.`);
+    localizedAlert(`Spot price for ${comm} updated to ₹${price}/q. Market comparisons have been refreshed.`);
     await App.renderCurrentView();
   },
 
@@ -2301,6 +2547,232 @@ const App = {
   closeModal(e) {
     const modalContainer = document.getElementById('modalContainer');
     if (modalContainer) modalContainer.innerHTML = '';
+  },
+
+  // ==========================================
+  // CALENDAR, LIFECYCLE, HARVEST
+  // ==========================================
+  async renderCalendarView() {
+    const state = window.appState;
+    const calendar = await API.getFarmingCalendar(state.currentFarmerId);
+    return `
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-xl font-black text-slate-900 mb-4 flex items-center space-x-2">
+            <span>📅</span><span>Personalized Farming Calendar</span>
+        </h3>
+        <div class="space-y-3">
+            ${calendar.map(day => `
+            <div class="flex items-start space-x-4 p-4 rounded-xl border ${day.status === 'Completed' ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+                <div class="flex-shrink-0 w-16 text-center">
+                    <div class="text-xs font-bold text-slate-500">Day ${day.days_after_sowing}</div>
+                    <div class="text-sm font-black text-slate-900">${day.date.split('-')[2]}/${day.date.split('-')[1]}</div>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-slate-900">${day.activity}</h4>
+                    <p class="text-xs text-slate-600 mt-1">${day.description}</p>
+                </div>
+                <span class="px-2 py-1 rounded-full text-[10px] font-bold ${day.status === 'Completed' ? 'bg-emerald-200 text-emerald-800' : 'bg-amber-200 text-amber-800'}">
+                    ${day.status}
+                </span>
+            </div>
+            `).join('')}
+        </div>
+    </div>`;
+  },
+
+  async renderLifecycleView() {
+    const state = window.appState;
+    const tracker = await API.getLifecycleTracker(state.currentFarmerId);
+    return `
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-xl font-black text-slate-900 mb-6 flex items-center space-x-2">
+            <span>🌱</span><span>Crop Lifecycle Tracker: ${tracker.crop_name}</span>
+        </h3>
+        
+        <div class="mb-8">
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+                <span>Current Stage: ${tracker.current_stage}</span>
+                <span>${tracker.progress_percent}% Complete</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-4 overflow-hidden">
+                <div class="bg-emerald-600 h-4 rounded-full transition-all duration-500" style="width: ${tracker.progress_percent}%"></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">Next Milestone: <b>${tracker.next_milestone}</b> (Day ${tracker.days_since_sowing + 15})</p>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2 text-center text-xs">
+            ${['Sowing', 'Vegetative', 'Flowering', 'Maturation', 'Harvest'].map((stage, i) => {
+                const isActive = i * 20 <= tracker.progress_percent;
+                return `
+                <div class="p-3 rounded-xl border ${isActive ? 'bg-emerald-100 border-emerald-300 text-emerald-900 font-bold' : 'bg-slate-50 border-slate-200 text-slate-400'}">
+                    <div class="text-lg mb-1">${['🌱', '🌿', '🌸', '🟡', '🌾'][i]}</div>
+                    <div>${stage}</div>
+                </div>`;
+            }).join('')}
+        </div>
+    </div>`;
+  },
+
+  async renderHarvestView() {
+    const state = window.appState;
+    const history = await API.getHarvestHistory(state.currentFarmerId);
+    return `
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-xl font-black text-slate-900 mb-4 flex items-center space-x-2">
+            <span>🌾</span><span>Harvest Management</span>
+        </h3>
+        
+        <form onsubmit="App.submitHarvest(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <input type="text" name="crop_name" value="${state.farmerProfile.current_crop}" required class="p-2 border rounded-lg text-sm" placeholder="Crop Name">
+            <input type="number" step="0.1" name="expected_yield_quintals" required class="p-2 border rounded-lg text-sm" placeholder="Expected Yield (q)">
+            <input type="number" step="0.1" name="actual_yield_quintals" required class="p-2 border rounded-lg text-sm" placeholder="Actual Yield (q)">
+            <button type="submit" class="bg-emerald-700 text-white font-bold py-2 rounded-lg hover:bg-emerald-800 transition">Record Harvest</button>
+        </form>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-slate-100 text-slate-700 font-bold">
+                    <tr>
+                        <th class="p-3">Date</th>
+                        <th class="p-3">Crop</th>
+                        <th class="p-3">Expected (q)</th>
+                        <th class="p-3">Actual (q)</th>
+                        <th class="p-3">Variance</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    ${history.length === 0 ? '<tr><td colspan="5" class="p-4 text-center text-slate-400">No harvest records yet. Use the form above to record your first harvest.</td></tr>' : 
+                    history.map(h => {
+                        const variance = h.actual_yield_quintals - h.expected_yield_quintals;
+                        const color = variance >= 0 ? 'text-emerald-700' : 'text-red-700';
+                        return `
+                        <tr>
+                            <td class="p-3">${h.recorded_at.split('T')[0]}</td>
+                            <td class="p-3 font-bold">${h.crop_name}</td>
+                            <td class="p-3">${h.expected_yield_quintals}</td>
+                            <td class="p-3">${h.actual_yield_quintals}</td>
+                            <td class="p-3 font-bold ${color}">${variance > 0 ? '+' : ''}${variance.toFixed(1)} q</td>
+                        </tr>`;
+                    }).join('')}
+                </tbody>
+            </table>
+        </div>
+    </div>`;
+  },
+
+  async renderSatelliteView() {
+    const data = await API.getNdviHistory(window.appState.currentFarmerId);
+    if (!Array.isArray(data.ndvi_timeline)) {
+      return `
+        <div class="bg-red-50 rounded-2xl border border-red-200 p-5 text-sm text-red-800">
+          ${data.detail || 'Unable to load satellite vegetation data.'}
+        </div>
+      `;
+    }
+    window.appState.satelliteData = data;
+
+    const healthColor = data.health_status === 'Healthy'
+      ? 'text-emerald-700'
+      : data.health_status === 'Stressed'
+        ? 'text-amber-600'
+        : 'text-red-600';
+
+    return `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between mb-6 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-xl font-black text-slate-900 flex items-center space-x-2">
+              <span>🛰️</span><span>Satellite Vegetation Monitor (NDVI)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">Tracking ${data.crop} health in ${data.location} over the last 90 days.</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] font-bold text-slate-400 uppercase block">Current NDVI</span>
+            <span class="text-2xl font-black ${healthColor}">${Number(data.current_ndvi).toFixed(3)}</span>
+            <span class="block text-xs font-bold ${healthColor}">${data.health_status}</span>
+          </div>
+        </div>
+
+        <div class="h-80 w-full mb-6">
+          <canvas id="ndviChart" aria-label="NDVI over the last 90 days" role="img"></canvas>
+        </div>
+
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-600">
+          <h4 class="font-bold text-slate-800 mb-2">📊 Understanding NDVI (Normalized Difference Vegetation Index):</h4>
+          <ul class="space-y-1.5">
+            <li class="flex items-start space-x-2"><span class="font-bold text-emerald-600">0.6 - 1.0:</span><span>Dense, healthy vegetation. Peak photosynthetic activity.</span></li>
+            <li class="flex items-start space-x-2"><span class="font-bold text-amber-600">0.2 - 0.5:</span><span>Moderate vegetation. Early growth stages or mild water stress.</span></li>
+            <li class="flex items-start space-x-2"><span class="font-bold text-red-600">0.0 - 0.2:</span><span>Bare soil, senescing crops, or heavy cloud cover interference.</span></li>
+          </ul>
+          <p class="mt-3 text-[10px] text-slate-400 italic">${data.disclaimer}</p>
+        </div>
+      </div>
+    `;
+  },
+
+  initNdviChart(ndviData = window.appState.satelliteData) {
+    const canvas = document.getElementById('ndviChart');
+    if (!canvas || !ndviData || !ndviData.ndvi_timeline.length) return;
+
+    if (satelliteChartInstance) satelliteChartInstance.destroy();
+
+    satelliteChartInstance = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: ndviData.ndvi_timeline.map(point => point.date),
+        datasets: [{
+          label: translateText('NDVI Value'),
+          data: ndviData.ndvi_timeline.map(point => point.ndvi),
+          borderColor: App.chartColor('--chart-green'),
+          backgroundColor: App.chartColor('--chart-green-fill'),
+          pointBackgroundColor: ndviData.ndvi_timeline.map(point => point.cloud_cover ? '#94a3b8' : App.chartColor('--chart-green')),
+          pointRadius: 3,
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 0,
+            max: 1,
+            ticks: { stepSize: 0.2 },
+            title: { display: true, text: translateText('NDVI (0–1)') }
+          },
+          x: {
+            ticks: { maxTicksLimit: 10 }
+          }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label(context) {
+                const isCloudy = ndviData.ndvi_timeline[context.dataIndex].cloud_cover;
+                return `${translateText('NDVI: ')}${context.parsed.y} ${isCloudy ? translateText('(Cloud Cover)') : ''}`;
+              }
+            }
+          }
+        }
+      }
+    });
+  },
+
+  async submitHarvest(e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const payload = {
+        farmer_id: window.appState.currentFarmerId,
+        crop_name: formData.get('crop_name'),
+        expected_yield_quintals: parseFloat(formData.get('expected_yield_quintals')),
+        actual_yield_quintals: parseFloat(formData.get('actual_yield_quintals')),
+        quality_grade: 'A',
+        notes: ''
+    };
+    await API.saveHarvestRecord(payload);
+    localizedAlert('Harvest recorded successfully!');
+    await App.renderCurrentView();
   }
 };
 

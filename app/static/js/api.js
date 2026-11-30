@@ -15,6 +15,7 @@ const API = {
   },
 
   async onboardFarmer(payload) {
+    if (window.appState) window.appState.viewCache = {};
     const res = await fetch('/api/farmers', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -32,6 +33,7 @@ const API = {
   },
 
   async runSimulation(payload) {
+    if (window.appState) window.appState.viewCache = {};
     const res = await fetch('/api/simulation/simulate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -67,6 +69,7 @@ const API = {
   },
 
   async scanCropHealth(payload) {
+    if (window.appState) window.appState.viewCache = {};
     const res = await fetch('/api/crop-health/scan', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -81,6 +84,36 @@ const API = {
     if (state) url += `state=${encodeURIComponent(state)}&`;
     if (landArea) url += `land_area=${landArea}&`;
     const res = await fetch(url);
+    return res.json();
+  },
+
+  async getFinancialOverview(farmerId) {
+    const res = await fetch(`/api/analytics/overview/${farmerId}`);
+    return res.json();
+  },
+
+  async getBuyers(commodity) {
+    const res = await fetch(`/api/analytics/buyers?commodity=${encodeURIComponent(commodity)}`);
+    return res.json();
+  },
+
+  async recordSale(payload) {
+    if (window.appState) window.appState.viewCache = {};
+    const res = await fetch('/api/sales/record', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.json();
+  },
+
+  async getSalesHistory(farmerId) {
+    const res = await fetch(`/api/sales/history/${farmerId}`);
+    return res.json();
+  },
+
+  async checkSchemeEligibility(farmerId) {
+    const res = await fetch(`/api/schemes-eligibility/check/${farmerId}`);
     return res.json();
   },
 
@@ -108,6 +141,7 @@ const API = {
   },
 
   async submitAeoReview(payload) {
+    if (window.appState) window.appState.viewCache = {};
     const res = await fetch('/api/aeo/review', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -117,6 +151,7 @@ const API = {
   },
 
   async publishAdvisory(payload) {
+    if (window.appState) window.appState.viewCache = {};
     const res = await fetch('/api/aeo/advisories', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -126,6 +161,7 @@ const API = {
   },
 
   async resolveQuery(queryId, aeoResponse) {
+    if (window.appState) window.appState.viewCache = {};
     const res = await fetch(`/api/aeo/resolve-query?query_id=${queryId}&aeo_response=${encodeURIComponent(aeoResponse)}`, {
       method: 'POST'
     });
@@ -143,9 +179,37 @@ const API = {
   },
 
   async updateMarketPrice(mandiId, commodity, newPrice) {
+    if (window.appState) window.appState.viewCache = {};
     const res = await fetch(`/api/admin/market-price-update?mandi_id=${mandiId}&commodity=${encodeURIComponent(commodity)}&new_price=${newPrice}`, {
       method: 'POST'
     });
     return res.json();
-  }
+  },
+      async getFarmingCalendar(farmerId) {
+        const res = await fetch(`/api/lifecycle/calendar/${farmerId}`);
+        return res.json();
+    },
+    async getLifecycleTracker(farmerId) {
+        const res = await fetch(`/api/lifecycle/tracker/${farmerId}`);
+        return res.json();
+    },
+    async saveHarvestRecord(payload) {
+        if (window.appState) window.appState.viewCache = {};
+const res = await fetch('/api/lifecycle/harvest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        return res.json();
+    },
+    async getHarvestHistory(farmerId) {
+        const res = await fetch(`/api/lifecycle/harvest/${farmerId}`);
+        return res.json();
+    },
+    async getNdviHistory(farmerId) {
+      const res = await fetch(`/api/satellite/ndvi/${farmerId}`);
+      return res.json();
+    },
 };
+
+    

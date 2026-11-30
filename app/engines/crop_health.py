@@ -76,11 +76,8 @@ def assess_farm_crop_risk(farmer_profile: Dict[str, Any]) -> Dict[str, Any]:
         "last_assessed": "Today (Synchronized with local AEO weather station)"
     }
 
-def analyze_crop_disease_demo(preset_id: Optional[str] = None, crop_name: Optional[str] = None) -> Dict[str, Any]:
-    """
-    Demo AI Crop Pathology Vision Diagnostic.
-    Matches uploaded sample or selected preset to verified Indian agricultural pathology records.
-    """
+def analyze_crop_disease_reference(preset_id: Optional[str] = None, crop_name: Optional[str] = None) -> Dict[str, Any]:
+    """Return reference guidance for a selected crop-condition case."""
     presets = db.disease_presets
 
     if preset_id and preset_id in presets:
@@ -105,5 +102,5 @@ def analyze_crop_disease_demo(preset_id: Optional[str] = None, crop_name: Option
         "chemical_remedies": preset["chemical_remedies"],
         "preventive_advice": preset["preventive_advice"],
         "is_demo_mock": True,
-        "disclaimer": "DEMONSTRATION DIAGNOSTIC: This AI-generated assessment is for educational and hackathon demonstration purposes. For critical field diagnoses, please consult your local Agricultural Extension Officer (AEO) or Krishi Vigyan Kendra (KVK) specialist."
+        "disclaimer": "Reference guidance only; this is not a diagnosis and does not analyze crop images. Consult your local Agricultural Extension Officer (AEO) or Krishi Vigyan Kendra (KVK) for field assessment."
     }

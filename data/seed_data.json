@@ -959,7 +959,7 @@
         "id": "ADMIN-001",
         "name": "National Agriculture Intelligence Directorate",
         "role": "Super Admin",
-        "email": "admin@kisancredit.gov.in"
+        "email": "admin@kisan.example"
       }
     ]
   },
