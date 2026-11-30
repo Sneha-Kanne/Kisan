@@ -8,7 +8,11 @@ from app.config import settings, SEED_DATA_FILE
 from app.models.db_models import Base, FarmerDB
 
 # SQLAlchemy setup
-engine = create_engine(settings.DATABASE_URL, pool_pre_ping=True)
+database_url = settings.DATABASE_URL
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace("postgres://", "postgresql://", 1)
+
+engine = create_engine(database_url, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def init_db():

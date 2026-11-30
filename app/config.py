@@ -12,13 +12,13 @@ APP_VERSION = "2.1.0"
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", env_file_encoding="utf-8")
 
-    SUPABASE_URL: str
-    SUPABASE_ANON_KEY: str
-    DATABASE_URL: str
-    GEMINI_API_KEY: str
-    DATAGOV_API_KEY: str
-    MANDI_RESOURCE_ID: str
-    SECRET_KEY: str
+    SUPABASE_URL: str = ""
+    SUPABASE_ANON_KEY: str = ""
+    DATABASE_URL: str = "sqlite:///./kisan.db"
+    GEMINI_API_KEY: str = ""
+    DATAGOV_API_KEY: str = ""
+    MANDI_RESOURCE_ID: str = ""
+    SECRET_KEY: str = ""
     ENVIRONMENT: str = "development"
     PORT: int = 8000
 
