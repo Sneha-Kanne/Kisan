@@ -125,6 +125,8 @@ The container serves the application on port `8000`.
 pytest tests/test_api.py -v
 ```
 
+**Current test status:** On a fresh checkout, this command currently has 7 failures because several tests use a module-level `TestClient` without running the app lifespan that initializes the `farmers` table (`no such table: farmers`). The startup test itself replaces the initializer with a stub, so it does not create that table for the other tests.
+
 ## 7. API overview
 
 Base URL: `http://127.0.0.1:8000`
