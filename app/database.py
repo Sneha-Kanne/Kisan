@@ -33,8 +33,8 @@ class AgriDatabase:
         from datetime import datetime, timedelta
         try:
             start = datetime.strptime(sowing_date, "%Y-%m-%d")
-        except:
-            start = datetime.now()
+        except ValueError as exc:
+            raise ValueError("sowing_date must be in YYYY-MM-DD format") from exc
             
         calendar = []
         # Generic crop timeline (can be expanded per crop later)

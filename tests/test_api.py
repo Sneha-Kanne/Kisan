@@ -11,6 +11,12 @@ def test_health_check():
     assert data["status"] == "online"
     assert "Kisan" in data["app"]
 
+def test_farming_calendar_rejects_invalid_sowing_date():
+    from app.database import db
+
+    with pytest.raises(ValueError, match="sowing_date must be in YYYY-MM-DD format"):
+        db.get_farming_calendar("Cotton", "not-a-date")
+
 def test_startup_initializes_database(monkeypatch):
     from app import main
 
