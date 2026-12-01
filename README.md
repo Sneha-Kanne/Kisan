@@ -70,6 +70,7 @@ The application can start without a `.env` file; settings have defaults. A templ
 | `SECRET_KEY` | No | Present in settings and `.env.example`, but not used by the current application code. |
 | `ENVIRONMENT` | No | `development` |
 | `PORT` | No | `8000` |
+| `HOST` | No | `127.0.0.1` when starting with `python run.py`. |
 
 To configure optional integrations or choose a different database, copy the template and set the variables you need:
 
