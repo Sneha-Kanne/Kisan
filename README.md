@@ -125,7 +125,9 @@ The container serves the application on port `8000`.
 pytest tests/test_api.py -v
 ```
 
-**Current test status:** On a fresh checkout, this command currently has 7 failures because several tests use a module-level `TestClient` without running the app lifespan that initializes the `farmers` table (`no such table: farmers`). The startup test itself replaces the initializer with a stub, so it does not create that table for the other tests.
+**Latest verification:** `python -m pytest tests/test_api.py -q` completed with 16 passed. This is the result from the development workspace, not a guarantee that every feature or deployment configuration has been exhaustively validated.
+
+The farming calendar helper expects sowing dates in `YYYY-MM-DD` format and raises a `ValueError` for an invalid date instead of silently substituting the current date.
 
 ## 7. API overview
 
