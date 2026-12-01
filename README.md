@@ -127,7 +127,7 @@ pytest tests/test_api.py -v
 
 **Latest verification in the development workspace:**
 
-- `python -m pytest -q`: 16 passed.
+- `python -m pytest -q`: 7 failed, 9 passed.
 - `python -m compileall -q app api run.py`: passed.
 - `node --check` on all 5 frontend JavaScript files: passed.
 - `python -m pip check`: no broken requirements.
