@@ -25,7 +25,7 @@ Kisan is a multilingual web application for agricultural decision support, farm 
 
 - Backend: Python, FastAPI, Pydantic v2, Uvicorn, SQLAlchemy, Jinja2, Requests.
 - Frontend: HTML5, Tailwind CSS (CDN), Chart.js, Web Speech API (speech recognition and synthesis).
-- Persistence: PostgreSQL through `DATABASE_URL` for farmer records; in-memory data structures loaded from `data/seed_data.json` for crops, mandis, inputs, schemes, villages, users, advisories, queries, trends, and other runtime records.
+- Persistence: SQLAlchemy database configured through `DATABASE_URL` for farmer records. The default is a local SQLite database (`sqlite:///./kisan.db`); PostgreSQL can be selected with a PostgreSQL connection URL. In-memory data structures loaded from `data/seed_data.json` provide crops, mandis, inputs, schemes, villages, users, advisories, queries, trends, and other runtime records.
 - Testing: Pytest and FastAPI TestClient.
 
 ## 3. Data and external services
@@ -57,28 +57,21 @@ tests/
 
 ## 5. Environment configuration
 
-The application requires a `.env` file. A template is provided as `.env.example`.
+The application can start without a `.env` file; settings have defaults. A template is provided as `.env.example` for configuring an external database and optional integrations.
 
-Required variables:
+| Variable | Required to start? | Default / behavior |
+|---|---|---|
+| `DATABASE_URL` | No | `sqlite:///./kisan.db` (local SQLite). Set a PostgreSQL URL to use PostgreSQL. |
+| `GEMINI_API_KEY` | No | The AI advisor uses its built-in rule-based fallback when unset. |
+| `DATAGOV_API_KEY` | No | Mandi prices use seeded data when this or `MANDI_RESOURCE_ID` is unset. |
+| `MANDI_RESOURCE_ID` | No | Used with `DATAGOV_API_KEY` for the data.gov.in AGMARKNET integration. |
+| `SUPABASE_URL` | No | Present in settings and `.env.example`, but not used by the current application code. |
+| `SUPABASE_ANON_KEY` | No | Present in settings and `.env.example`, but not used by the current application code. |
+| `SECRET_KEY` | No | Present in settings and `.env.example`, but not used by the current application code. |
+| `ENVIRONMENT` | No | `development` |
+| `PORT` | No | `8000` |
 
-```text
-SUPABASE_URL
-SUPABASE_ANON_KEY
-DATABASE_URL
-GEMINI_API_KEY
-DATAGOV_API_KEY
-MANDI_RESOURCE_ID
-SECRET_KEY
-```
-
-Optional variables with defaults:
-
-```text
-ENVIRONMENT=development
-PORT=8000
-```
-
-Copy the template and fill in real values:
+To configure optional integrations or choose a different database, copy the template and set the variables you need:
 
 ```bash
 cp .env.example .env
@@ -172,10 +165,10 @@ Authentication is not implemented. The frontend includes a role selector for rev
 
 ## 9. Persistence and runtime behavior
 
-- Farmer records are stored in PostgreSQL and persist across restarts when `DATABASE_URL` is configured.
+- Farmer records are stored in the SQLAlchemy database selected by `DATABASE_URL` and persist across restarts. By default this is the local SQLite file `kisan.db`; configure a PostgreSQL URL to use PostgreSQL.
 - Demo farmers are seeded into the database automatically when the farmers table is empty.
 - Crops, mandis, inputs, schemes, villages, users, advisories, reviews, farmer queries, sales records, buyers, harvest records, and trends are held in memory and are reset when the process restarts.
-- Recommendation reviews, AEO advisories, farmer queries, sales, and harvest records are not persisted to PostgreSQL in the current implementation.
+- Recommendation reviews, AEO advisories, farmer queries, sales, and harvest records are held in memory and are not persisted to the configured database in the current implementation.
 
 ## 10. Limitations
 
