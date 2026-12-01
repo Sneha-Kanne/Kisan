@@ -125,7 +125,16 @@ The container serves the application on port `8000`.
 pytest tests/test_api.py -v
 ```
 
-**Latest verification:** `python -m pytest tests/test_api.py -q` completed with 16 passed. This is the result from the development workspace, not a guarantee that every feature or deployment configuration has been exhaustively validated.
+**Latest verification in the development workspace:**
+
+- `python -m pytest -q`: 16 passed.
+- `python -m compileall -q app api run.py`: passed.
+- `node --check` on all 5 frontend JavaScript files: passed.
+- `python -m pip check`: no broken requirements.
+- `data/seed_data.json` parsed successfully.
+- Local Uvicorn smoke checks returned HTTP 200 for `/health`, `/`, `/docs`, `/api/auth/roles`, and all CSS/JavaScript assets.
+
+These checks cover the available automated tests and local startup/API smoke tests; they do not guarantee that every feature works perfectly. External integrations, production databases, deployment providers, and full browser interactions were not validated.
 
 The farming calendar helper expects sowing dates in `YYYY-MM-DD` format and raises a `ValueError` for an invalid date instead of silently substituting the current date.
 
