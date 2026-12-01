@@ -24,7 +24,7 @@ Kisan is a multilingual web application for agricultural decision support, farm 
 ## 2. Technology stack
 
 - Backend: Python, FastAPI, Pydantic v2, Uvicorn, SQLAlchemy, Jinja2, Requests.
-- Frontend: HTML5, Tailwind CSS (CDN), Chart.js, Web Speech API (speech recognition and synthesis).
+- Frontend: HTML5, plain JavaScript, Tailwind CSS (CDN), Chart.js, Web Speech API (speech recognition and synthesis). There is no TypeScript build step.
 - Persistence: SQLAlchemy database configured through `DATABASE_URL` for farmer records. The default is a local SQLite database (`sqlite:///./kisan.db`); PostgreSQL can be selected with a PostgreSQL connection URL. In-memory data structures loaded from `data/seed_data.json` provide crops, mandis, inputs, schemes, villages, users, advisories, queries, trends, and other runtime records.
 - Testing: Pytest and FastAPI TestClient.
 
@@ -93,8 +93,28 @@ Copy-Item .env.example .env
 
 ### Install dependencies
 
+Create and activate a virtual environment:
+
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+```
+
+macOS/Linux:
+
+```bash
+. .venv/bin/activate
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the Python dependencies:
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
 ### Run the application
@@ -122,19 +142,29 @@ The container serves the application on port `8000`.
 ### Run tests
 
 ```bash
-pytest tests/test_api.py -v
+python -m pytest -q
 ```
 
-**Latest verification in the development workspace:**
+`pytest.ini` adds the repository root to the import path, so `pytest -q` also
+works when the `pytest` launcher is used directly.
 
-- `python -m pytest -q`: 16 passed.
+The frontend is plain JavaScript and is served directly; no npm install or
+TypeScript compiler (`tsc`) is required. To check JavaScript syntax with Node.js
+in Windows PowerShell:
+
+```powershell
+Get-ChildItem app\static\js\*.js | ForEach-Object { node --check $_.FullName }
+```
+
+**Verification in this workspace:**
+
+- `pytest -q` and `python -m pytest -q`: 16 passed.
 - `python -m compileall -q app api run.py`: passed.
 - `node --check` on all 5 frontend JavaScript files: passed.
 - `python -m pip check`: no broken requirements.
 - `data/seed_data.json` parsed successfully.
-- Local Uvicorn smoke checks returned HTTP 200 for `/health`, `/`, `/docs`, `/api/auth/roles`, and all CSS/JavaScript assets.
 
-These checks cover the available automated tests and local startup/API smoke tests; they do not guarantee that every feature works perfectly. External integrations, production databases, deployment providers, and full browser interactions were not validated.
+These checks do not guarantee that every feature works perfectly. External integrations, production databases, deployment providers, and full browser interactions were not validated.
 
 The farming calendar helper expects sowing dates in `YYYY-MM-DD` format and raises a `ValueError` for an invalid date instead of silently substituting the current date.
 
